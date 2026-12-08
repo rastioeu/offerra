@@ -6564,6 +6564,60 @@ lokálne commity sú na GitHube, `git status` potvrdil `main` == `origin/main`.
     `PENDING` (predvolený stav ponuky) — chyba v mojom teste, nie v appke;
     appka sama vždy vkladá `PENDING`.
 
+### 33.18 Seed dáta pre TestFlight a Apple review — katalóg nie je prázdny (8.12.2026)
+
+Zadanie: katalóg nesmie pôsobiť prázdno. **Zmerané pred čímkoľvek písaným:**
+appka UŽ MALA 60 seed inzerátov (`is_seed=true`, realistické mestá/ceny/
+fotky zo Fázy 1, august 2026) — ale **všetkých 60 bolo REJECTED/CLOSED/
+DRAFT, ani jeden ACTIVE**. Presne to robilo katalóg prázdnym (len 1
+reálny ACTIVE inzerát), nie chýbajúce dáta. Vytvárať 20 ÚPLNE NOVÝCH
+inzerátov s novými fotkami (ako pôvodné zadanie navrhovalo) by
+duplikovalo existujúcu prácu a pridalo zbytočné riziko (licencovanie
+fotiek, nekonzistentná kvalita) — namiesto toho som **reaktivoval**
+existujúce REJECTED seed inzeráty, rozložené podľa regiónu/typu.
+
+- `scripts/apply-seed-activation.mjs` — 20 inzerátov (12 SALE + 8 RENT,
+  7 z 8 krajov), 5 s `offer_deadline` v budúcnosti (odpočet „Ponuky do…"),
+  14 nových ponúk (1-3 na 6 z nich; 3 preskočené — `where not exists`
+  zistil, že tá dvojica inzerát/uchádzač už ponuku mala zo skoršieho
+  testovania, čo je správne, nie chyba).
+- Rastio: „kľudne daj aj viacej, aj 50" → `apply-seed-activation-extra.mjs`
+  aktivoval zvyšných 26 REJECTED kandidátov z tej istej preverenej skupiny.
+  **CLOSED inzeráty (14, majú `final_amount`) sa nedotkli** — sú to
+  uzavreté obchody z testovania, nie „len skryté".
+- ✅ **OVERENÉ RUNTIME (SELECT, nie len úspešný HTTP z apply skriptu):**
+  `offerra.property` ACTIVE = **47** (15 RENT + 32 SALE); katalóg cez
+  **anonymný REST** (presne to, čo appka volá) vrátil 21 inzerátov PRED
+  druhým kolom, po ňom počet sedí na 47; 4 náhodne vybrané fotky z
+  nových ACTIVE → HTTP 200 + `content-type: image/jpeg`; aspoň 5 ACTIVE
+  dopytov (`buyer_request`) — v skutočnosti ich bolo **24 seed + 4 reálne
+  = 28 ACTIVE už predtým**, nepridávalo sa nič nové.
+- `scripts/check-seed-activation.mjs` — 5 kontrol, všetky OK.
+- ⚠️ **Dôležitý bezpečnostný nález:** medzi 9 seed profilmi je aj
+  **`demo_ucet` (`applereview@offerra.app`, reviewer účet pre Apple,
+  overený v 33.17) — má `is_seed=true`.** Slepé mazanie `WHERE is_seed`
+  by zmazalo účet, ktorý je už nahratý v App Store Connect pre recenzenta.
+  `purge-seed.ts` ho **explicitne vynecháva podľa pevného ID**, nie podľa
+  filtra — overené cez `--dry-run` (profile=8, nie 9).
+- `scripts/purge-seed.ts` — zmaže `property`/`buyer_request`/`profile`
+  (`ON DELETE CASCADE` na všetky dcérske tabuľky je **overené priamo v DB**
+  cez `information_schema.referential_constraints`, nie predpokladané).
+  Storage súbory CASCADE nezasiahne — vypíše presný zoznam (76 unikátnych
+  ciest, zdieľané stock fotky), skutočné zmazanie v Storage je **manuálny
+  krok** (mazanie cudzích objektov vyžaduje service_role, ktorý appka podľa
+  CLAUDE.md §4 nikdy nemá mať).
+- 🟡 **„Otestované na kópii" nebolo možné splniť doslovne** — projekt
+  nemá oddelenú staging DB (zdieľaná s MUTARK). Praktický ekvivalent je
+  `--dry-run` (vyššie, overené) — toto je limitácia prostredia, nie
+  vynechaný krok.
+- **PODMIENKA, NIE ODPORÚČANIE, zapísaná aj do kódu komentárom:** pred
+  verejným štartom v App Store sa seed dáta **MUSIA** zmazať
+  (`SUPABASE_ACCESS_TOKEN=… npx --yes tsx scripts/purge-seed.ts --confirm`,
+  potom ručne Storage `seed/` v Dashboarde) a nahradiť reálnymi inzerátmi.
+- 🟡 **Nedokázané:** ako karty s 47 inzerátmi vyzerajú v appke na telefóne
+  — Rastio: otvor katalóg, over, že nepôsobí prázdno a fotky sa naozaj
+  ukazujú (nie prázdne farebné boxy).
+
 ---
 
 ## Rozsah appky — upresnenie (7.8.2026)
