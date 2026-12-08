@@ -6453,6 +6453,43 @@ Podrobný priebeh, presné dôkazy aj zoznam, čo API nevie: `reports/APP_STORE_
 - Zostáva na Rastia: App Privacy dotazník, Pricing and Availability,
   screenshoty (jeho rozhodnutie), finálne Submit for Review.
 
+### 33.13 Age rating — vedome NIE 18+ (Rastio, 8.12.2026)
+
+Pri predošlom zadaní bolo „18+" uvedené ako požiadavka — Rastio potvrdil,
+že to bol omyl, 18+ bolo rozhodnutie pre **iný projekt (ONE UNO UN)**
+a omylom sa preniesol do zadania pre Offerru. **Rozhodnutie: Age Rating
+ostáva podľa `advisory` nastaveného 29.9.2026 (33.12)** — všetky kategórie
+`NONE`/`false` okrem `userGeneratedContent: true` a `messagingAndChat: true`,
+čo zodpovedá tomu, čo appka naozaj obsahuje (realitný trh, chat, hodnotenia,
+nahlasovanie). **Zapísané explicitne, aby to o mesiac niekto znova nemenil
+bez dôvodu.** Nemenil som `store.config.json` ani nič nevolal na Apple API —
+stav je už naživo nastavený, len sa potvrdzuje rozhodnutie.
+
+### 33.14 Overenie dohodnutej zmluvy u Apple — ČAKÁ (Rastio ide skontrolovať sám)
+
+`eas metadata:pull` 8.12.2026 padol na `Apple 403 — A required agreement
+is missing or has expired`, aj po tom, čo Rastio nahlásil „zmluvu som
+podpísal". Rastio ide sám overiť v `developer.apple.com` → Agreements,
+Tax, and Banking, čo presne tam ešte svieti. **Dohodnuté: dovtedy sa
+`eas metadata:pull`/`push` ani iné volania na Apple API nebudú skúšať
+opakovane** (nestojí to nič, ale výsledok by bol rovnaký bez jeho vstupu).
+
+### 33.15 Verejný TestFlight odkaz zaslaný znova (8.12.2026)
+
+Appka na rodinnom telefóne nebola nainštalovaná vôbec — to bol pôvodný
+nahlásený „appka nejde". Build #5 (verzia 1.3.0, Status `finished`)
+aj externá skupina (Beta App Review `Ready to Test`) sú stále platné,
+**žiadny nový build sa nespúšťal** (žiadne „OK build" od Rastia).
+Odkaz, znova poslaný na inštaláciu:
+
+**https://testflight.apple.com/join/35NuYwZZ**
+
+Appka má `expo-updates` s predvoleným `checkAutomatically` (kontrola pri
+každom spustení) — po inštalácii treba appku otvoriť, **zavrieť a otvoriť
+ešte raz**, aby sa aplikoval najnovší OTA balík (Fáza 33.1–33.10: 10 fotiek,
+výber viacerých naraz, titulná fotka s DB triggerom). Zoznam, čo konkrétne
+otestovať, a demo účet: `reports/OFFERRA_TESTFLIGHT_2026-12-08.md`.
+
 ---
 
 ## Rozsah appky — upresnenie (7.8.2026)
