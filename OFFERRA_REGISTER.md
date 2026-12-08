@@ -6534,6 +6534,36 @@ okne. Verejný odkaz z 33.11/33.15 je tým **mŕtvy**, nie appka rozbitá.
   `permissions.allow` v `.claude/settings.local.json` (appka aj
   `offerra-web`) — neuškodí, len v tomto prípade nestačilo.
 
+**Dodatok:** Rastio `git push` spustil sám priamo v termináli — oba
+lokálne commity sú na GitHube, `git status` potvrdil `main` == `origin/main`.
+
+### 33.17 Apple zmluva vyriešená, demo účet overený end-to-end (8.12.2026)
+
+- ✅ **Apple zmluva (33.14) vyriešená** — `eas metadata:pull` prešiel bez
+  „403 agreement" chyby. Pri tej príležitosti zistené: Rastio už nahral
+  **6 screenshotov** (3× pre 6,1" aj 6,5" displej) priamo do App Store
+  Connect — bod zo zoznamu manuálnych krokov je tým hotový.
+  „App Store" verzia v ASC je stále `1.3.0` (textová metadata), nie
+  `1.3.1` — to je OČAKÁVANÉ, je to iný záznam než TestFlight build.
+- **Stav spracovania buildu #6 v App Store Connect (Processing/Ready to
+  Test) sa z `eas-cli` NEDÁ zistiť** — overené vyčerpaním možností:
+  `build:view`/`build:list` ukazujú len stav na strane EAS (`finished`),
+  `metadata:pull` pracuje s „App Store" verziou, nie s TestFlight buildom,
+  žiadny iný príkaz na to neexistuje. Rastio musí pozrieť priamo v ASC.
+- ✅ **Demo účet overený end-to-end, nie len prečítaním kódu** — podrobne
+  v `reports/OFFERRA_DEMO_ACCOUNT_CHECK_2026-12-08.md`:
+  - heslo **nezmenené**, zhoduje sa s tým, čo Rastio zadal a vložil do ASC,
+  - `POST /auth/v1/token?grant_type=password` → HTTP 200, platný token,
+  - profil vyplnený (`nickname: "demo_ucet"`), `is_blocked: false`,
+    `role: "USER"` (nie admin),
+  - katalóg s 1 ACTIVE inzerátom viditeľný **cez vlastný token demo účtu**,
+  - **skutočný `INSERT`** ponuky aj žiadosti o obhliadku pod JWT demo účtu
+    prešiel (transakcia zámerne zrušená, po teste 0 nových riadkov).
+  - Vedľajšia poznámka k priebehu: prvý pokus testu ponuky padol na RLS,
+    lebo testovací SQL omylom použil stav `ACTIVE` (stav inzerátu) namiesto
+    `PENDING` (predvolený stav ponuky) — chyba v mojom teste, nie v appke;
+    appka sama vždy vkladá `PENDING`.
+
 ---
 
 ## Rozsah appky — upresnenie (7.8.2026)
