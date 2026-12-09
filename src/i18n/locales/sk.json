@@ -109,7 +109,8 @@
     "signOutBusy": "Pracujem…",
     "signOut": "Odhlásiť sa",
     "deleteAccount": "Zmazať účet",
-    "deleteAccountConfirmHint": "Zmazanie účtu je nezvratné a pýta si dve potvrdenia."
+    "deleteAccountConfirmHint": "Zmazanie účtu je nezvratné a pýta si dve potvrdenia.",
+    "notSignedIn": "Nie si prihlásený."
   },
   "howItWorks": {
     "lead": "Offerra je obrátený trh s nehnuteľnosťami. Predávajúci nemusí povedať cenu — záujemcovia predkladajú vlastné ponuky a všetci vidia, ako to ide.",
@@ -197,7 +198,7 @@
     "section11Para4": "Vyhľadávanie rozumie slovenčine bez diakritiky aj skloňovaniu — „Banskej\" nájde Banskú Bystricu, „Košiciach\" Košice.",
     "section12Title": "Upozornenia si nastavuješ ty",
     "section12Para0": "Hneď pri registrácii — po zadaní prezývky — sa ťa Offerra spýta, či chceš upozornenia na telefón, a rovno ti ukáže zoznam typov. Nastavíš si to na začiatku, nie tak, že sa ti to jedného dňa začne ozývať a ty budeš hľadať, kde sa to vypína.",
-    "section12Para1": "Pri každom type si zvolíš, či ho chceš: nová ponuka na tvoj inzerát, prijatie či odmietnutie tvojej ponuky, nový dopyt, ktorý sedí na tvoj inzerát, zhoda s uloženým hľadaním, záujem o obhliadku.",
+    "section12Para1": "Pri každom type si zvolíš, či ho chceš: nová ponuka na tvoj inzerát, prijatie či odmietnutie tvojej ponuky, nový dopyt, ktorý sedí na tvoj inzerát, nový inzerát, ktorý sedí na tvoj dopyt, zhoda s uloženým hľadaním, záujem o obhliadku.",
     "section12Para2": "Vypnutý typ neposiela nič — ani v appke, ani na telefón.",
     "section12Para3": "Systémové a bezpečnostné oznámenia (napríklad zablokovanie účtu) sa vypnúť nedajú. Musia doraziť vždy.",
     "section12Para4": "Ten istý zoznam nájdeš kedykoľvek v Nastaveniach a môžeš ho zmeniť. Ak si povolenie na začiatku nedal, appka ťa ním znovu neotravuje — pripomenie sa raz, po tvojej prvej ponuke alebo prvom inzeráte, keď už vieš, načo ti je.",
@@ -208,14 +209,18 @@
     "section14Title": "Adresa, mapa a súkromie",
     "section14Para0": "Inzeráty sa dajú prezerať aj na mape. Pin však stojí na OBCI, nie na dome.",
     "section14Para1": "Ulicu môže predávajúci uviesť a appka mu ju našepká z Registra adries Ministerstva vnútra, ale bez čísla domu. Presná adresa sa dohaduje až osobne.",
-    "section14Para2": "Appka nepristupuje k tvojej polohe. Poloha na mape je poloha obce z verejného číselníka."
+    "section14Para2": "Appka nepristupuje k tvojej polohe. Poloha na mape je poloha obce z verejného číselníka.",
+    "section8Para5": "Keď pribudne inzerát, ktorý sedí na tvoj dopyt, dáme ti vedieť. Párujeme mierne tolerantne: rovnaký typ obchodu a nehnuteľnosti, rovnaká obec (alebo kraj, ak obec neuvedieš), počet izieb aj o jednu menej a cena aj o 10 % nad tvoj strop. Inzerát bez ceny sa cenou nevylúči. Ukážkové inzeráty sa nepárujú nikdy.",
+    "section8Para6": "Takých upozornení dostaneš najviac 3 za deň. Ďalšie zhody ti večer prídu v jednom súhrne. V detaile dopytu vidíš, koľko inzerátov naň práve sedí, a ťuknutím ich otvoríš. Upozornenia na zhody si vypneš samostatne v Nastaveniach.",
+    "section9Para7": "Okrem toho si môžeš KOHOKOĽVEK zablokovať sám — tlačidlo „Zablokovať“ je pri jeho inzeráte, ponuke, dopyte aj v konverzácii. Prestaneš vidieť jeho inzeráty, dopyty, správy a hodnotenia a on ti nebude môcť písať, ponúkať ani žiadať o obhliadku. Nikto mu to neoznámi. Odblokuješ ho v Nastaveniach. Nahlásenia posudzujeme do 24 hodín."
   },
   "oznamenia": {
     "title": "Oznámenia",
     "unreadLabel": "Oznámenia, {{count}} neprečítaných",
     "lead": "Offerra zatiaľ neposiela upozornenia na zamknutú obrazovku — nájdeš ich tu. Čo sa tu má objaviť, si nastavuješ v Nastaveniach.",
     "emptyTitle": "Zatiaľ ticho",
-    "emptyBody": "Keď niekto ponúkne za tvoj inzerát alebo ti prijme ponuku, objaví sa to tu."
+    "emptyBody": "Keď niekto ponúkne za tvoj inzerát alebo ti prijme ponuku, objaví sa to tu.",
+    "emptyBenefit": "Zadaj dopyt a ozveme sa ti tu vždy, keď pribudne inzerát, ktorý mu zodpovedá."
   },
   "notificationTypes": {
     "NOVA_PONUKA_label": "Nová ponuka na môj inzerát",
@@ -227,8 +232,8 @@
     "NOVY_DOPYT_ZODPOVEDA_INZERATU_hint": "Niekto hľadá presne to, čo ponúkaš.",
     "OSLOVENIE_DOPYTU_label": "Niekto oslovil môj dopyt",
     "OSLOVENIE_DOPYTU_hint": "Ponúka ti inzerát, ktorý zodpovedá tomu, čo hľadáš.",
-    "NOVA_ZHODA_label": "Nová zhoda",
-    "NOVA_ZHODA_hint": "Nový inzerát zodpovedá tomu, čo hľadáš.",
+    "NOVA_ZHODA_label": "Uložené hľadanie",
+    "NOVA_ZHODA_hint": "Nový inzerát zodpovedá hľadaniu, ktoré si si uložil v katalógu.",
     "ZIADOST_O_OBHLIADKU_label": "Niekto chce obhliadku",
     "ZIADOST_O_OBHLIADKU_hint": "Potvrď žiadosť v tabe Obhliadka — vtedy sa vám navzájom odkryje kontakt.",
     "OBHLIADKA_POTVRDENA_label": "Moja obhliadka bola potvrdená",
@@ -239,7 +244,9 @@
     "SYSTEMOVE_label": "Systémové a bezpečnostné",
     "SYSTEMOVE_hint": "Napríklad zablokovanie účtu. Toto sa vypnúť nedá — musí doraziť vždy.",
     "PONUKA_EXPIROVANA_label": "Platnosť mojej ponuky uplynula",
-    "PONUKA_EXPIROVANA_hint": "Ponuka automaticky prestala platiť a predávajúci ju už nemôže prijať."
+    "PONUKA_EXPIROVANA_hint": "Ponuka automaticky prestala platiť a predávajúci ju už nemôže prijať.",
+    "ZHODA_DOPYTU_label": "Inzerát podľa môjho dopytu",
+    "ZHODA_DOPYTU_hint": "Pribudol inzerát, ktorý sedí na tvoj dopyt. Najviac 3 denne, zvyšok večer v jednom súhrne."
   },
   "viewing": {
     "statusRequested": "Čaká na potvrdenie",
@@ -531,7 +538,9 @@
     "clearFilters": "Zrušiť filtre",
     "sample": "UKÁŽKA",
     "yourDemand": "TVOJ DOPYT",
-    "fromArea": "od {{area}}"
+    "fromArea": "od {{area}}",
+    "emptyStateBenefit": "Napíš, čo hľadáš — majitelia sa ti ozvú sami a o každom novom inzeráte, ktorý sedí, ti dáme vedieť.",
+    "noMatchBodyNew": "Momentálne nikto nehľadá presne toto."
   },
   "pridat": {
     "createFailedTitle": "Nepodarilo sa založiť inzerát",
@@ -560,7 +569,6 @@
     "changePhoto": "Zmeniť fotku",
     "addPhoto": "Pridať fotku",
     "myListingsCount": "MOJE INZERÁTY ({{count}})",
-    "noneYet": "Zatiaľ žiadne.",
     "tapToOpenNote": "Ťuknutím otvoríš inzerát presne tak, ako ho vidia ostatní — ponuky, správy aj obhliadku spravuješ tam, na podtaboch.",
     "timeline": "ČASOVÁ OS",
     "favoritesCount": "OBĽÚBENÉ ({{count}})",
@@ -569,7 +577,9 @@
     "myOffersEmpty": "Zatiaľ si nikomu neponúkol.",
     "seenByOwner": "videná",
     "myDemandsCount": "MOJE DOPYTY ({{count}})",
-    "myDemandsEmpty": "Zatiaľ žiadne. Pridaj ich cez tab „Pridať\"."
+    "myDemandsEmpty": "Zatiaľ žiadne. Dopyt ťa stojí dve minúty a o každej zhode ti dáme vedieť.",
+    "myListingsEmpty": "Zatiaľ nemáš žiadny inzerát.",
+    "addListingAction": "Pridať inzerát"
   },
   "dopytNovy": {
     "budgetMaxTooLow": "Horná hranica rozpočtu nemôže byť nižšia než dolná.",
@@ -602,7 +612,11 @@
     "descriptionPlaceholderRent": "napr. Hľadám svetlý 2-izbový byt bližšie k centru, ideálne s balkónom, nasťahovanie od septembra",
     "descriptionPlaceholderSale": "napr. Hľadám 3-izbový byt pre rodinu, ideálne s balkónom a parkovaním, do 20 minút od centra",
     "savingButton": "Ukladám…",
-    "publishButton": "Zverejniť dopyt"
+    "publishButton": "Zverejniť dopyt",
+    "prefilledNote": "Predvyplnili sme to podľa tvojho hľadania — skontroluj a zverejni.",
+    "prefillAnyType": "akákoľvek nehnuteľnosť",
+    "prefillUpTo": "do {{amount}}",
+    "prefillFromRooms": "izby: od {{count}}"
   },
   "dopytDetail": {
     "screenTitle": "Dopyt",
@@ -999,13 +1013,20 @@
     "countOne": "{{count}} inzerát",
     "countFew": "{{count}} inzeráty",
     "countMany": "{{count}} inzerátov",
-    "emptyTitle": "Zatiaľ tu nič nie je",
-    "emptyBody": "Žiadny zverejnený inzerát. Prvý môžeš pridať ty — a nemusíš pri tom povedať cenu.",
+    "emptyTitle": "Tu zatiaľ nič nie je",
+    "emptyBody": "Inzeráty v Offerre ešte len pribúdajú.",
     "emptyAction": "Pridať nehnuteľnosť",
-    "noMatchTitle": "Tomuto hľadaniu nič nezodpovedá",
-    "noMatchBody": "Skús ubrať niektorý filter alebo napísať hľadanie voľnejšie.",
     "noMatchAction": "Zrušiť filtre",
-    "reportListing": "Nahlásiť inzerát"
+    "reportListing": "Nahlásiť inzerát",
+    "emptyBenefit": "Zadaj dopyt a dáme ti vedieť hneď, ako pribudne niečo pre teba.",
+    "createDemand": "Zadať dopyt",
+    "noMatchInPlace": "V lokalite {{place}} momentálne nemáme žiadny inzerát.",
+    "noMatchInSelection": "Pre tento výber momentálne nemáme žiadny inzerát.",
+    "noMatchBenefit": "Zadaj dopyt a dáme ti vedieť hneď, ako nejaký pribudne.",
+    "favEmptyTitle": "Zatiaľ nemáš obľúbené",
+    "favEmptyBody": "Srdiečkom na karte si inzerát odložíš sem.",
+    "favEmptyBenefit": "Ponuky aj odpočet uvidíš na jednom mieste.",
+    "favEmptyAction": "Prezrieť katalóg"
   },
   "login": {
     "subtitle": "Nehnuteľnosti na predaj aj prenájom",
@@ -1306,5 +1327,46 @@
     "profileLoadFailedTitle": "Nepodarilo sa načítať profil",
     "retryButton": "Skúsiť znova"
   },
-  "_": {}
+  "_": {},
+  "requestMatches": {
+    "section": "ZHODY",
+    "countOne": "{{count}} zhoda",
+    "countFew": "{{count}} zhody",
+    "countMany": "{{count}} zhôd",
+    "empty": "Zatiaľ na tvoj dopyt nesedí žiadny inzerát. Keď pribudne, dáme ti vedieť."
+  },
+  "terms": {
+    "title": "Podmienky používania",
+    "lead": "Kým začneš, potrebujeme tvoj výslovný súhlas s pravidlami Offerry. Najdôležitejšie body:",
+    "pointZeroTolerance": "Nulová tolerancia nevhodného obsahu a obťažovania — podvodné inzeráty, urážky, nenávistný či sexuálny obsah a spam sú zakázané.",
+    "pointReportBlock": "Inzerát, ponuku aj používateľa môžeš nahlásiť a používateľa zablokovať — potom ti nemôže písať ani ponúkať.",
+    "pointModeration": "Nahlásenia posudzuje človek do 24 hodín. Porušujúci obsah skryjeme a opakovaných porušovateľov zablokujeme.",
+    "pointNoAgents": "Offerra je len pre fyzické osoby — realitné kancelárie a sprostredkovatelia ju používať nesmú.",
+    "readFull": "Prečítať celé Podmienky používania",
+    "checkLabel": "Súhlasím s Podmienkami používania",
+    "mustAccept": "Bez súhlasu s Podmienkami používania sa Offerra používať nedá.",
+    "acceptButton": "Súhlasím a pokračovať",
+    "saving": "Ukladám…",
+    "declineButton": "Nesúhlasím — odhlásiť sa"
+  },
+  "block": {
+    "button": "Zablokovať",
+    "thisUser": "tohto používateľa",
+    "confirmTitle": "Zablokovať {{name}}?",
+    "confirmBody": "Prestaneš vidieť jeho inzeráty, dopyty, správy a hodnotenia. On ti nebude môcť písať, dávať ponuky na tvoje inzeráty, žiadať o obhliadku ani osloviť tvoj dopyt. Odblokovať ho môžeš kedykoľvek v Nastaveniach.",
+    "confirmAction": "Zablokovať",
+    "doneToast": "{{name}} je zablokovaný.",
+    "failedTitle": "Blokovanie zlyhalo",
+    "listSection": "ZABLOKOVANÍ POUŽÍVATELIA",
+    "listEmpty": "Nikoho nemáš zablokovaného. Zablokovať niekoho môžeš pri jeho inzeráte, ponuke, dopyte alebo v konverzácii.",
+    "blockedOn": "zablokovaný {{date}}",
+    "unblock": "Odblokovať",
+    "unblockedToast": "{{name}} je odblokovaný."
+  },
+  "operatorContact": {
+    "section": "KONTAKT NA PREVÁDZKOVATEĽA",
+    "hint": "Otázky, problém s účtom alebo nevhodný obsah, ktorý treba riešiť hneď:",
+    "openFailedTitle": "Nepodarilo sa otvoriť",
+    "openFailedBody": "Napíš alebo zavolaj ručne: {{value}}"
+  }
 }

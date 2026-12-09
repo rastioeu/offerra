@@ -19,6 +19,7 @@ import { WalkthroughProvider, useWalkthrough } from '@/hooks/use-walkthrough';
 import { decideRoute } from '@/lib/gate';
 import { Colors } from '@/theme/tokens';
 import { errorText } from '@/lib/errors';
+import { db } from '@/lib/property';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -82,7 +83,7 @@ function RootLayoutInner() {
   // ZÁMERNE nie `useColorScheme()` — voľba používateľa má prednosť pred
   // nastavením telefónu.
   const { effective } = useThemeMode();
-  const { t } = useTranslation();
+  const { t, language } = useTranslation();
   const isDark = effective === 'dark';
   const palette = Colors[isDark ? 'dark' : 'light'];
   const { session } = useSession();
@@ -130,10 +131,28 @@ function RootLayoutInner() {
       segment: segments[0],
       profileError: Boolean(profileError),
       notifOnboardedAt: profile?.notif_onboarded_at ?? null,
+      termsAcceptedAt: profile ? (profile.terms_accepted_at ?? null) : undefined,
       walkthroughSeen,
     });
     if (target) router.replace(target);
   }, [session, profile, profileError, segments, router, walkthroughSeen]);
+
+  // Jazyk appky do profilu (Rastio, 9.12.2026, B2): upozornenie o zhode
+  // s dopytom skladá DATABÁZA, a tá jazyk telefónu nevidí. Bez tohto by
+  // nemecky nastavenému človeku chodili slovenské notifikácie. Jeden zápis
+  // pri štarte a pri zmene jazyka. Zlyhanie nič nerozbije (notifikácia
+  // príde po slovensky) — preto len log, nie dialóg, ale NIE ticho.
+  const profileId = profile?.id;
+  useEffect(() => {
+    if (!profileId) return;
+    void db()
+      .from('profile')
+      .update({ lang: language })
+      .eq('id', profileId)
+      .then(({ error }) => {
+        if (error) console.log(`[JAZYK] Uloženie jazyka do profilu zlyhalo: ${errorText(error)}`);
+      });
+  }, [profileId, language]);
 
   // Klik na push notifikáciu smie skočiť na obrazovku až vtedy, keď brána
   // vyššie dorozhodla — inak by ju `router.replace()` okamžite prebil.
@@ -198,6 +217,7 @@ function RootLayoutInner() {
           <Stack.Screen name="walkthrough" />
           <Stack.Screen name="login" />
           <Stack.Screen name="prezyvka" />
+          <Stack.Screen name="podmienky" />
           <Stack.Screen name="upozornenia" />
           {/* Titulok skupiny — druhá poistka toho istého: aj keby sa niekde
               text pri šípke predsa vykreslil, je po slovensky. */}

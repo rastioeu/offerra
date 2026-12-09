@@ -19,6 +19,31 @@ export type ChangelogEntry = {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    version: '1.4.0',
+    date: '9. decembra 2026',
+    title: 'Blokovanie, súhlas s pravidlami a dôkladnejšie zmazanie účtu',
+    items: [
+      'Kohokoľvek si môžeš zablokovať — pri jeho inzeráte, ponuke, dopyte aj priamo v konverzácii. Prestaneš vidieť jeho obsah a on ti nemôže písať ani ponúkať. Odblokuješ ho v Nastaveniach.',
+      'Pred používaním appky výslovne odsúhlasíš Podmienky používania. Platí v nich nulová tolerancia nevhodného obsahu a nahlásenia posudzujeme do 24 hodín.',
+      'Zmazanie účtu teraz zmaže aj všetky tvoje fotky z úložiska, nielen záznamy o nich.',
+      'Ukážkové inzeráty majú štítok UKÁŽKA priamo na karte v katalógu.',
+      'V Nastaveniach je kontakt na prevádzkovateľa: kontakt@offerra.sk, +421 944 357 671.',
+    ],
+  },
+  {
+    version: '1.4.0',
+    date: '9. decembra 2026',
+    title: 'Keď niečo nenájdeš, zadáš dopyt jedným ťuknutím — a dáme ti vedieť',
+    items: [
+      'Keď katalóg pre tvoje hľadanie nič nenájde, ponúkne ti „Zadať dopyt". Formulár je už vyplnený podľa toho, čo si hľadal — obec, typ, cena aj izby. Stačí skontrolovať a zverejniť.',
+      'Keď potom pribudne inzerát, ktorý sedí na tvoj dopyt, príde ti upozornenie a ťuknutím sa otvorí rovno ten inzerát.',
+      'Takých upozornení príde najviac 3 za deň, ďalšie dostaneš večer v jednom súhrne. V Nastaveniach ich vieš vypnúť samostatne.',
+      'Pri svojom dopyte vidíš, koľko inzerátov naň práve sedí (napríklad „3 zhody"), a v detaile ich máš všetky pokope.',
+      'Prázdne obrazovky (katalóg, mapa, obľúbené, oznámenia, Profil) už nie sú slepé — vždy povedia, čo ďalej, a ponúknu tlačidlo.',
+      'Ukážkové inzeráty nikomu upozornenia neposielajú.',
+    ],
+  },
+  {
     version: '1.3.0',
     date: '25. septembra 2026',
     title: 'Titulná fotka sa nastaví sama',

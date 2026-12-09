@@ -21,6 +21,7 @@ import { EmptyState } from '@/components/empty-state';
 import { SearchBar } from '@/components/search-bar';
 import { Badge, ErrorNote } from '@/components/ui';
 import { useRequests } from '@/hooks/use-offers';
+import { useMyRequestMatchCounts } from '@/hooks/use-properties';
 import { useRefreshOnFocus } from '@/hooks/use-refresh-on-focus';
 import { AppHeader } from '@/components/app-header';
 import { useSession } from '@/hooks/use-session';
@@ -28,7 +29,9 @@ import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
 import { formatBudget } from '@/lib/offers';
 import { getDemandLabel, formatArea, formatDate, getPropertyLabel, type CatalogSort, type PropertyType } from '@/lib/property';
+import { matchCountLabel } from '@/lib/labels';
 import { EMPTY_FILTER, isFilterEmpty, type CatalogFilter } from '@/lib/search';
+import { encodeDemandPrefill, filterToDemandPrefill } from '@/lib/demand-prefill';
 import { Radius, Spacing, Type, Weight } from '@/theme/tokens';
 
 export default function DopytyScreen() {
@@ -43,8 +46,12 @@ export default function DopytyScreen() {
   // podľa čoho triediť (`DEMAND_SORTS` v `lib/filter-rows.ts`).
   const [sort, setSort] = useState<CatalogSort>('NEWEST');
   const { items, error, reload } = useRequests(undefined, filter, sort);
+  // Počet zhôd pri MOJICH dopytoch (B5) — klik na kartu vedie na detail,
+  // kde je ich zoznam.
+  const { counts: matchCounts, reload: reloadMatches } = useMyRequestMatchCounts(myId);
   const [refreshing, setRefreshing] = useState(false);
   useRefreshOnFocus(reload);
+  useRefreshOnFocus(reloadMatches);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -78,22 +85,33 @@ export default function DopytyScreen() {
 
         {items === undefined ? <ActivityIndicator color={palette.primary} style={styles.spinner} /> : null}
 
+        {/* Prázdny stav vedie k dopytu (Rastio, 9.12.2026, A2) — pri filtri
+            s predvyplnenými parametrami, rovnako ako v katalógu. */}
         {items?.length === 0 && !error ? (
           isFilterEmpty(filter) ? (
             <EmptyState
               icon="envelope"
               title={t('dopyty.emptyStateTitle')}
               body={t('dopyty.emptyStateBody')}
-              actionTitle={t('dopyty.addDemand')}
+              benefit={t('dopyty.emptyStateBenefit')}
+              actionTitle={t('catalog.createDemand')}
               onAction={() => router.push('/dopyt/novy')}
             />
           ) : (
             <EmptyState
               icon="magnifyingglass"
               title={t('dopyty.noMatchTitle')}
-              body={t('dopyty.noMatchBody')}
-              actionTitle={t('dopyty.clearFilters')}
-              onAction={() => setFilter({ ...EMPTY_FILTER })}
+              body={t('dopyty.noMatchBodyNew')}
+              benefit={t('dopyty.emptyStateBenefit')}
+              actionTitle={t('catalog.createDemand')}
+              onAction={() =>
+                router.push({
+                  pathname: '/dopyt/novy',
+                  params: { prefill: encodeDemandPrefill(filterToDemandPrefill(filter)) },
+                })
+              }
+              secondaryTitle={t('dopyty.clearFilters')}
+              onSecondary={() => setFilter({ ...EMPTY_FILTER })}
             />
           )
         ) : null}
@@ -120,6 +138,9 @@ export default function DopytyScreen() {
                     na klientovi s vlastným id. Nič to neodkrýva: `user_id`
                     je vo verejnom výpise aj tak (overené). */}
                 {myId && r.user_id === myId ? <Badge text={t('dopyty.yourDemand')} tone="navy" /> : null}
+                {myId && r.user_id === myId && (matchCounts.get(r.id) ?? 0) > 0 ? (
+                  <Badge text={matchCountLabel(t, language, matchCounts.get(r.id) ?? 0)} tone="accent" />
+                ) : null}
               </View>
 
               <Text style={[styles.budget, { color: palette.primary }]}>

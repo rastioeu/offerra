@@ -108,7 +108,8 @@
     "signOutBusy": "Working…",
     "signOut": "Sign out",
     "deleteAccount": "Delete account",
-    "deleteAccountConfirmHint": "Deleting the account is permanent and requires two confirmations."
+    "deleteAccountConfirmHint": "Deleting the account is permanent and requires two confirmations.",
+    "notSignedIn": "You're not signed in."
   },
   "howItWorks": {
     "lead": "Offerra is a reverse real-estate market. The seller doesn't have to state a price — buyers submit their own offers and everyone can see how it's going.",
@@ -196,7 +197,7 @@
     "section11Para4": "The search understands Slovak without diacritics and with inflected word forms — \"Banskej\" finds Banská Bystrica, \"Košiciach\" finds Košice.",
     "section12Title": "You control your notifications",
     "section12Para0": "Right at registration — after you set your nickname — Offerra asks whether you want notifications on your phone and shows you the full list of types right away. You set it up up front, instead of it suddenly starting to buzz one day while you go looking for where to turn it off.",
-    "section12Para1": "For each type you choose whether you want it: a new offer on your listing, your offer being accepted or declined, a new inquiry matching your listing, a match with a saved search, interest in a viewing.",
+    "section12Para1": "For each type you choose whether you want it: a new offer on your listing, your offer being accepted or declined, a new inquiry matching your listing, a new listing matching your request, a match with a saved search, interest in a viewing.",
     "section12Para2": "A disabled type sends nothing — neither in the app nor to your phone.",
     "section12Para3": "System and security notifications (for example, an account being blocked) can't be turned off. They always have to get through.",
     "section12Para4": "You'll find the same list any time in Settings and can change it. If you didn't grant permission at the start, the app won't nag you about it again — it will ask once more, after your first offer or first listing, once you already know what it's for.",
@@ -207,14 +208,18 @@
     "section14Title": "Address, map and privacy",
     "section14Para0": "Listings can also be browsed on a map. The pin sits on the TOWN, though, not the building.",
     "section14Para1": "A seller can give a street, and the app suggests it from the Slovak Ministry of Interior's address register, but without a house number. The exact address gets worked out in person.",
-    "section14Para2": "The app doesn't access your location. The position shown on the map is the town's location from a public reference list."
+    "section14Para2": "The app doesn't access your location. The position shown on the map is the town's location from a public reference list.",
+    "section8Para5": "When a listing matching your request is added, we'll let you know. Matching is slightly tolerant: same type of deal and property, same town (or region if you didn't specify a town), one room fewer is fine and the price may be up to 10% above your limit. A listing without a price is never excluded by price. Sample listings are never matched.",
+    "section8Para6": "You'll get at most 3 such notifications a day. Further matches arrive in one summary in the evening. The request detail shows how many listings currently match it, and you can open each one. You can turn match notifications off separately in Settings.",
+    "section9Para7": "You can also block ANYONE yourself — the “Block” button is next to their listing, offer, request and in a conversation. You'll stop seeing their listings, requests, messages and reviews, and they won't be able to message you, make offers or request viewings. They aren't notified. You can unblock them in Settings. Reports are reviewed within 24 hours."
   },
   "oznamenia": {
     "title": "Notifications",
     "unreadLabel": "Notifications, {{count}} unread",
     "lead": "Offerra doesn't yet send lock-screen alerts — you'll find them here. What shows up here is up to you, in Settings.",
     "emptyTitle": "Quiet for now",
-    "emptyBody": "When someone offers on your listing or accepts your offer, it'll show up here."
+    "emptyBody": "When someone offers on your listing or accepts your offer, it'll show up here.",
+    "emptyBenefit": "Post a request and we'll notify you here whenever a matching listing is added."
   },
   "notificationTypes": {
     "NOVA_PONUKA_label": "New offer on my listing",
@@ -226,8 +231,8 @@
     "NOVY_DOPYT_ZODPOVEDA_INZERATU_hint": "Someone is looking for exactly what you're offering.",
     "OSLOVENIE_DOPYTU_label": "Someone reached out to my inquiry",
     "OSLOVENIE_DOPYTU_hint": "They're offering you a listing that matches what you're looking for.",
-    "NOVA_ZHODA_label": "New match",
-    "NOVA_ZHODA_hint": "A new listing matches what you're looking for.",
+    "NOVA_ZHODA_label": "Saved search",
+    "NOVA_ZHODA_hint": "A new listing matches a search you saved in the catalogue.",
     "ZIADOST_O_OBHLIADKU_label": "Someone wants a viewing",
     "ZIADOST_O_OBHLIADKU_hint": "Confirm the request in the Viewing tab — that's when contact is revealed to each other.",
     "OBHLIADKA_POTVRDENA_label": "My viewing was confirmed",
@@ -238,7 +243,9 @@
     "SYSTEMOVE_label": "System and security",
     "SYSTEMOVE_hint": "For example, an account being blocked. This can't be turned off — it always has to get through.",
     "PONUKA_EXPIROVANA_label": "My offer expired",
-    "PONUKA_EXPIROVANA_hint": "The offer automatically stopped being valid, and the seller can no longer accept it."
+    "PONUKA_EXPIROVANA_hint": "The offer automatically stopped being valid, and the seller can no longer accept it.",
+    "ZHODA_DOPYTU_label": "Listing matching my request",
+    "ZHODA_DOPYTU_hint": "A listing matching your request was added. At most 3 a day; the rest in one evening summary."
   },
   "viewing": {
     "statusRequested": "Awaiting confirmation",
@@ -525,7 +532,9 @@
     "clearFilters": "Clear filters",
     "sample": "SAMPLE",
     "yourDemand": "YOUR INQUIRY",
-    "fromArea": "from {{area}}"
+    "fromArea": "from {{area}}",
+    "emptyStateBenefit": "Say what you're looking for — owners will reach out to you, and we'll tell you about every new matching listing.",
+    "noMatchBodyNew": "Nobody is looking for exactly this right now."
   },
   "pridat": {
     "createFailedTitle": "Couldn't create the listing",
@@ -554,7 +563,6 @@
     "changePhoto": "Change photo",
     "addPhoto": "Add photo",
     "myListingsCount": "MY LISTINGS ({{count}})",
-    "noneYet": "None yet.",
     "tapToOpenNote": "Tapping opens the listing exactly as others see it — you manage offers, messages and viewings there, on the tabs.",
     "timeline": "TIMELINE",
     "favoritesCount": "FAVORITES ({{count}})",
@@ -563,7 +571,9 @@
     "myOffersEmpty": "You haven't made an offer to anyone yet.",
     "seenByOwner": "seen",
     "myDemandsCount": "MY INQUIRIES ({{count}})",
-    "myDemandsEmpty": "None yet. Add one through the \"Add\" tab."
+    "myDemandsEmpty": "None yet. A request takes two minutes and we'll tell you about every match.",
+    "myListingsEmpty": "You don't have any listings yet.",
+    "addListingAction": "Add a listing"
   },
   "dopytNovy": {
     "budgetMaxTooLow": "The upper budget limit can't be lower than the lower one.",
@@ -596,7 +606,11 @@
     "descriptionPlaceholderRent": "e.g. Looking for a bright 2-room flat closer to the centre, ideally with a balcony, moving in from September",
     "descriptionPlaceholderSale": "e.g. Looking for a 3-room flat for a family, ideally with a balcony and parking, within 20 minutes of the centre",
     "savingButton": "Saving…",
-    "publishButton": "Publish inquiry"
+    "publishButton": "Publish inquiry",
+    "prefilledNote": "We've pre-filled this from your search — check it and publish.",
+    "prefillAnyType": "any property",
+    "prefillUpTo": "up to {{amount}}",
+    "prefillFromRooms": "rooms: {{count}}+"
   },
   "dopytDetail": {
     "screenTitle": "Inquiry",
@@ -994,12 +1008,19 @@
     "countFew": "{{count}} listings",
     "countMany": "{{count}} listings",
     "emptyTitle": "Nothing here yet",
-    "emptyBody": "No published listings. You can add the first one — and you don't have to name a price.",
+    "emptyBody": "Listings on Offerra are only just starting to come in.",
     "emptyAction": "Add a property",
-    "noMatchTitle": "Nothing matches this search",
-    "noMatchBody": "Try removing a filter or making your search broader.",
     "noMatchAction": "Clear filters",
-    "reportListing": "Report listing"
+    "reportListing": "Report listing",
+    "emptyBenefit": "Post a request and we'll let you know as soon as something for you is added.",
+    "createDemand": "Post a request",
+    "noMatchInPlace": "We don't have any listings in {{place}} right now.",
+    "noMatchInSelection": "We don't have any listings matching this selection right now.",
+    "noMatchBenefit": "Post a request and we'll let you know as soon as one is added.",
+    "favEmptyTitle": "No favourites yet",
+    "favEmptyBody": "Tap the heart on a listing to keep it here.",
+    "favEmptyBenefit": "You'll see their offers and countdowns in one place.",
+    "favEmptyAction": "Browse listings"
   },
   "login": {
     "subtitle": "Properties for sale and rent",
@@ -1300,5 +1321,45 @@
     "profileLoadFailedTitle": "Couldn't load your profile",
     "retryButton": "Try again"
   },
-  "_": {}
+  "_": {},
+  "requestMatches": {
+    "section": "MATCHES",
+    "countOne": "{{count}} match",
+    "countMany": "{{count}} matches",
+    "empty": "No listing matches your request yet. We'll let you know when one is added."
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "lead": "Before you start, we need your explicit agreement to Offerra's rules. The key points:",
+    "pointZeroTolerance": "Zero tolerance for objectionable content and abusive users — fraudulent listings, insults, hateful or sexual content and spam are prohibited.",
+    "pointReportBlock": "You can report a listing, an offer or a user, and block a user — they then can't message you or make offers to you.",
+    "pointModeration": "Reports are reviewed by a person within 24 hours. Violating content is removed and repeat offenders are blocked.",
+    "pointNoAgents": "Offerra is for private individuals only — estate agencies and brokers may not use it.",
+    "readFull": "Read the full Terms of Use",
+    "checkLabel": "I agree to the Terms of Use",
+    "mustAccept": "Offerra can't be used without agreeing to the Terms of Use.",
+    "acceptButton": "Agree and continue",
+    "saving": "Saving…",
+    "declineButton": "I don't agree — sign out"
+  },
+  "block": {
+    "button": "Block",
+    "thisUser": "this user",
+    "confirmTitle": "Block {{name}}?",
+    "confirmBody": "You'll stop seeing their listings, requests, messages and reviews. They won't be able to message you, make offers on your listings, request viewings or respond to your requests. You can unblock them any time in Settings.",
+    "confirmAction": "Block",
+    "doneToast": "{{name}} is blocked.",
+    "failedTitle": "Blocking failed",
+    "listSection": "BLOCKED USERS",
+    "listEmpty": "You haven't blocked anyone. You can block someone from their listing, offer, request or a conversation.",
+    "blockedOn": "blocked {{date}}",
+    "unblock": "Unblock",
+    "unblockedToast": "{{name}} is unblocked."
+  },
+  "operatorContact": {
+    "section": "CONTACT THE OPERATOR",
+    "hint": "Questions, account problems or objectionable content that needs urgent attention:",
+    "openFailedTitle": "Couldn't open",
+    "openFailedBody": "Please write or call manually: {{value}}"
+  }
 }

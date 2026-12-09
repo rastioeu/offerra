@@ -82,6 +82,37 @@ check(
   decideRoute({ ...loggedIn, profile: { id: 'p1' }, notifOnboardedAt: '2026-08-14', segment: '(tabs)' }) === null
 );
 
+// ── Súhlas s Podmienkami (App Store 1.2, 9.12.2026) ──
+check(
+  'profil bez súhlasu s podmienkami → /podmienky (pred upozorneniami)',
+  decideRoute({ ...loggedIn, profile: { id: 'p1' }, termsAcceptedAt: null, notifOnboardedAt: null }) === '/podmienky'
+);
+check(
+  'profil bez súhlasu, všetko ostatné hotové → /podmienky (nedá sa obísť)',
+  decideRoute({ ...loggedIn, profile: { id: 'p1' }, termsAcceptedAt: null, notifOnboardedAt: '2026-08-14', segment: '(tabs)' }) === '/podmienky'
+);
+check(
+  'už na /podmienky → nerobí nič (žiadna slučka)',
+  decideRoute({ ...loggedIn, profile: { id: 'p1' }, termsAcceptedAt: null, segment: 'podmienky' }) === null
+);
+check(
+  'súhlas je, upozornenia nie → /upozornenia',
+  decideRoute({ ...loggedIn, profile: { id: 'p1' }, termsAcceptedAt: '2026-12-09', notifOnboardedAt: null }) === '/upozornenia'
+);
+check(
+  'súhlas je, všetko hotové, na /podmienky → /(tabs)',
+  decideRoute({ ...loggedIn, profile: { id: 'p1' }, termsAcceptedAt: '2026-12-09', notifOnboardedAt: '2026-08-14', segment: 'podmienky' }) === '/(tabs)'
+);
+check(
+  'profil=null (nový) → /prezyvka, nie /podmienky (súhlas je na prezývke)',
+  decideRoute({ ...loggedIn, profile: null, termsAcceptedAt: null }) === '/prezyvka'
+);
+
+// ── Právne dokumenty sú čitateľné v každom kroku ──
+check('neprihlásený na /legal → nevracia na /login', decideRoute({ ...base, session: null, walkthroughSeen: true, segment: 'legal' }) === null);
+check('bez profilu na /legal → nevracia na /prezyvka', decideRoute({ ...loggedIn, profile: null, segment: 'legal' }) === null);
+check('bez súhlasu na /legal → nevracia na /podmienky', decideRoute({ ...loggedIn, profile: { id: 'p1' }, termsAcceptedAt: null, segment: 'legal' }) === null);
+
 // ── Chyba profilu → vlastná obrazovka, nie onboarding ──
 check(
   'prihlásený, profileError → čaká (null), nesmeruje na onboarding',

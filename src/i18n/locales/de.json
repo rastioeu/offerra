@@ -108,7 +108,8 @@
     "signOutBusy": "Wird bearbeitet…",
     "signOut": "Abmelden",
     "deleteAccount": "Konto löschen",
-    "deleteAccountConfirmHint": "Das Löschen des Kontos ist endgültig und erfordert zwei Bestätigungen."
+    "deleteAccountConfirmHint": "Das Löschen des Kontos ist endgültig und erfordert zwei Bestätigungen.",
+    "notSignedIn": "Du bist nicht angemeldet."
   },
   "howItWorks": {
     "lead": "Offerra ist ein umgekehrter Immobilienmarkt. Der Verkäufer muss keinen Preis nennen — Interessenten legen eigene Angebote vor, und alle sehen, wie es läuft.",
@@ -196,7 +197,7 @@
     "section11Para4": "Die Suche versteht Slowakisch auch ohne Diakritika und mit Deklinationsformen — „Banskej\" findet Banská Bystrica, „Košiciach\" findet Košice.",
     "section12Title": "Du bestimmst deine Benachrichtigungen",
     "section12Para0": "Gleich bei der Registrierung — nach der Eingabe des Spitznamens — fragt dich Offerra, ob du Benachrichtigungen aufs Telefon willst, und zeigt dir gleich die volle Liste der Typen. Du stellst es von Anfang an ein, statt dass es dich eines Tages plötzlich zu piepsen anfängt und du suchen musst, wo man das abschaltet.",
-    "section12Para1": "Bei jedem Typ wählst du, ob du ihn willst: neues Angebot auf dein Inserat, Annahme oder Ablehnung deines Angebots, neue Anfrage passend zu deinem Inserat, Treffer bei einer gespeicherten Suche, Interesse an einer Besichtigung.",
+    "section12Para1": "Bei jedem Typ wählst du, ob du ihn willst: neues Angebot auf dein Inserat, Annahme oder Ablehnung deines Angebots, neue Anfrage passend zu deinem Inserat, neues Inserat passend zu deiner Suchanfrage, Treffer bei einer gespeicherten Suche, Interesse an einer Besichtigung.",
     "section12Para2": "Ein deaktivierter Typ sendet nichts — weder in der App noch aufs Telefon.",
     "section12Para3": "System- und Sicherheitsbenachrichtigungen (z. B. eine Kontosperre) lassen sich nicht abschalten. Sie müssen immer ankommen.",
     "section12Para4": "Dieselbe Liste findest du jederzeit in den Einstellungen und kannst sie ändern. Hast du die Erlaubnis anfangs nicht erteilt, nervt dich die App nicht erneut damit — sie erinnert dich einmal, nach deinem ersten Angebot oder ersten Inserat, wenn du bereits weißt, wofür es gut ist.",
@@ -207,14 +208,18 @@
     "section14Title": "Adresse, Karte und Privatsphäre",
     "section14Para0": "Inserate lassen sich auch auf einer Karte durchsuchen. Der Pin steht dabei auf dem ORT, nicht auf dem Gebäude.",
     "section14Para1": "Eine Straße kann der Verkäufer angeben, und die App schlägt sie aus dem Adressregister des slowakischen Innenministeriums vor, aber ohne Hausnummer. Die genaue Adresse wird erst persönlich vereinbart.",
-    "section14Para2": "Die App greift nicht auf deinen Standort zu. Die auf der Karte gezeigte Position ist die Ortsposition aus einem öffentlichen Verzeichnis."
+    "section14Para2": "Die App greift nicht auf deinen Standort zu. Die auf der Karte gezeigte Position ist die Ortsposition aus einem öffentlichen Verzeichnis.",
+    "section8Para5": "Wenn ein Inserat dazukommt, das zu deiner Suchanfrage passt, sagen wir dir Bescheid. Wir vergleichen leicht tolerant: gleiche Art von Geschäft und Immobilie, gleicher Ort (oder Region, wenn du keinen Ort angibst), auch ein Zimmer weniger und ein Preis bis zu 10 % über deinem Limit. Ein Inserat ohne Preis wird wegen des Preises nie ausgeschlossen. Beispielinserate werden nie zugeordnet.",
+    "section8Para6": "Du bekommst höchstens 3 solche Benachrichtigungen pro Tag. Weitere Treffer kommen abends in einer Zusammenfassung. Im Detail der Suchanfrage siehst du, wie viele Inserate gerade passen, und kannst sie öffnen. Treffer-Benachrichtigungen kannst du in den Einstellungen separat ausschalten.",
+    "section9Para7": "Außerdem kannst du JEDEN selbst blockieren — die Schaltfläche „Blockieren“ steht bei Inserat, Angebot, Suchanfrage und im Chat. Du siehst dann keine Inserate, Suchanfragen, Nachrichten und Bewertungen dieser Person mehr, und sie kann dir nicht schreiben, keine Angebote machen und keine Besichtigung anfragen. Sie wird nicht benachrichtigt. Entsperren kannst du in den Einstellungen. Meldungen prüfen wir innerhalb von 24 Stunden."
   },
   "oznamenia": {
     "title": "Mitteilungen",
     "unreadLabel": "Mitteilungen, {{count}} ungelesen",
     "lead": "Offerra sendet noch keine Benachrichtigungen auf den Sperrbildschirm — du findest sie hier. Was hier erscheint, stellst du in den Einstellungen ein.",
     "emptyTitle": "Noch nichts Neues",
-    "emptyBody": "Wenn jemand auf dein Inserat bietet oder dein Angebot annimmt, erscheint es hier."
+    "emptyBody": "Wenn jemand auf dein Inserat bietet oder dein Angebot annimmt, erscheint es hier.",
+    "emptyBenefit": "Gib eine Suchanfrage auf und wir melden uns hier, sobald ein passendes Inserat dazukommt."
   },
   "notificationTypes": {
     "NOVA_PONUKA_label": "Neues Angebot auf mein Inserat",
@@ -226,8 +231,8 @@
     "NOVY_DOPYT_ZODPOVEDA_INZERATU_hint": "Jemand sucht genau das, was du anbietest.",
     "OSLOVENIE_DOPYTU_label": "Jemand hat meine Anfrage angesprochen",
     "OSLOVENIE_DOPYTU_hint": "Bietet dir ein Inserat an, das zu deiner Suche passt.",
-    "NOVA_ZHODA_label": "Neuer Treffer",
-    "NOVA_ZHODA_hint": "Ein neues Inserat passt zu deiner Suche.",
+    "NOVA_ZHODA_label": "Gespeicherte Suche",
+    "NOVA_ZHODA_hint": "Ein neues Inserat passt zu einer Suche, die du im Katalog gespeichert hast.",
     "ZIADOST_O_OBHLIADKU_label": "Jemand möchte eine Besichtigung",
     "ZIADOST_O_OBHLIADKU_hint": "Bestätige die Anfrage im Tab Besichtigung — dann wird euch gegenseitig der Kontakt offengelegt.",
     "OBHLIADKA_POTVRDENA_label": "Meine Besichtigung wurde bestätigt",
@@ -238,7 +243,9 @@
     "SYSTEMOVE_label": "System und Sicherheit",
     "SYSTEMOVE_hint": "Zum Beispiel eine Kontosperre. Das lässt sich nicht abschalten — muss immer ankommen.",
     "PONUKA_EXPIROVANA_label": "Mein Angebot ist abgelaufen",
-    "PONUKA_EXPIROVANA_hint": "Das Angebot ist automatisch ungültig geworden, der Verkäufer kann es nicht mehr annehmen."
+    "PONUKA_EXPIROVANA_hint": "Das Angebot ist automatisch ungültig geworden, der Verkäufer kann es nicht mehr annehmen.",
+    "ZHODA_DOPYTU_label": "Inserat passend zu meiner Suchanfrage",
+    "ZHODA_DOPYTU_hint": "Ein Inserat passend zu deiner Suchanfrage ist dazugekommen. Höchstens 3 pro Tag, der Rest abends in einer Zusammenfassung."
   },
   "viewing": {
     "statusRequested": "Wartet auf Bestätigung",
@@ -525,7 +532,9 @@
     "clearFilters": "Filter zurücksetzen",
     "sample": "BEISPIEL",
     "yourDemand": "DEINE ANFRAGE",
-    "fromArea": "ab {{area}}"
+    "fromArea": "ab {{area}}",
+    "emptyStateBenefit": "Schreib, was du suchst — Eigentümer melden sich bei dir, und wir sagen dir bei jedem neuen passenden Inserat Bescheid.",
+    "noMatchBodyNew": "Gerade sucht niemand genau das."
   },
   "pridat": {
     "createFailedTitle": "Inserat konnte nicht angelegt werden",
@@ -554,7 +563,6 @@
     "changePhoto": "Foto ändern",
     "addPhoto": "Foto hinzufügen",
     "myListingsCount": "MEINE INSERATE ({{count}})",
-    "noneYet": "Noch keine.",
     "tapToOpenNote": "Ein Tipp öffnet das Inserat genau so, wie es andere sehen — Angebote, Nachrichten und Besichtigungen verwaltest du dort, auf den Tabs.",
     "timeline": "ZEITLEISTE",
     "favoritesCount": "FAVORITEN ({{count}})",
@@ -563,7 +571,9 @@
     "myOffersEmpty": "Du hast noch niemandem ein Angebot gemacht.",
     "seenByOwner": "gesehen",
     "myDemandsCount": "MEINE ANFRAGEN ({{count}})",
-    "myDemandsEmpty": "Noch keine. Füge eine über den Tab „Hinzufügen\" hinzu."
+    "myDemandsEmpty": "Noch keine. Eine Suchanfrage dauert zwei Minuten, und wir melden jeden Treffer.",
+    "myListingsEmpty": "Du hast noch keine Inserate.",
+    "addListingAction": "Inserat hinzufügen"
   },
   "dopytNovy": {
     "budgetMaxTooLow": "Die obere Budgetgrenze darf nicht niedriger sein als die untere.",
@@ -596,7 +606,11 @@
     "descriptionPlaceholderRent": "z. B. Suche helle 2-Zimmer-Wohnung näher am Zentrum, idealerweise mit Balkon, Einzug ab September",
     "descriptionPlaceholderSale": "z. B. Suche 3-Zimmer-Wohnung für Familie, idealerweise mit Balkon und Parkplatz, bis 20 Minuten vom Zentrum",
     "savingButton": "Speichere…",
-    "publishButton": "Anfrage veröffentlichen"
+    "publishButton": "Anfrage veröffentlichen",
+    "prefilledNote": "Wir haben das aus deiner Suche vorausgefüllt — prüfe es und veröffentliche.",
+    "prefillAnyType": "beliebige Immobilie",
+    "prefillUpTo": "bis {{amount}}",
+    "prefillFromRooms": "Zimmer: ab {{count}}"
   },
   "dopytDetail": {
     "screenTitle": "Anfrage",
@@ -994,12 +1008,19 @@
     "countFew": "{{count}} Inserate",
     "countMany": "{{count}} Inserate",
     "emptyTitle": "Hier ist noch nichts",
-    "emptyBody": "Kein veröffentlichtes Inserat. Das erste kannst du hinzufügen — und musst dabei keinen Preis nennen.",
+    "emptyBody": "Inserate auf Offerra kommen gerade erst dazu.",
     "emptyAction": "Immobilie hinzufügen",
-    "noMatchTitle": "Nichts entspricht dieser Suche",
-    "noMatchBody": "Versuche, einen Filter zu entfernen oder die Suche allgemeiner zu formulieren.",
     "noMatchAction": "Filter zurücksetzen",
-    "reportListing": "Inserat melden"
+    "reportListing": "Inserat melden",
+    "emptyBenefit": "Gib eine Suchanfrage auf und wir melden uns, sobald etwas Passendes dazukommt.",
+    "createDemand": "Suchanfrage aufgeben",
+    "noMatchInPlace": "In {{place}} haben wir gerade keine Inserate.",
+    "noMatchInSelection": "Für diese Auswahl haben wir gerade keine Inserate.",
+    "noMatchBenefit": "Gib eine Suchanfrage auf und wir melden uns, sobald eines dazukommt.",
+    "favEmptyTitle": "Noch keine Favoriten",
+    "favEmptyBody": "Tippe auf das Herz eines Inserats, um es hier zu speichern.",
+    "favEmptyBenefit": "Angebote und Countdowns siehst du dann an einem Ort.",
+    "favEmptyAction": "Inserate ansehen"
   },
   "login": {
     "subtitle": "Immobilien zum Kauf und zur Miete",
@@ -1300,5 +1321,45 @@
     "profileLoadFailedTitle": "Profil konnte nicht geladen werden",
     "retryButton": "Erneut versuchen"
   },
-  "_": {}
+  "_": {},
+  "requestMatches": {
+    "section": "TREFFER",
+    "countOne": "{{count}} Treffer",
+    "countMany": "{{count}} Treffer",
+    "empty": "Noch passt kein Inserat zu deiner Suchanfrage. Wir melden uns, sobald eines dazukommt."
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen",
+    "lead": "Bevor du loslegst, brauchen wir deine ausdrückliche Zustimmung zu den Regeln von Offerra. Die wichtigsten Punkte:",
+    "pointZeroTolerance": "Null Toleranz für anstößige Inhalte und missbräuchliche Nutzer — betrügerische Inserate, Beleidigungen, hasserfüllte oder sexuelle Inhalte und Spam sind verboten.",
+    "pointReportBlock": "Du kannst ein Inserat, ein Angebot oder einen Nutzer melden und Nutzer blockieren — dann können sie dir nicht mehr schreiben oder Angebote machen.",
+    "pointModeration": "Meldungen prüft ein Mensch innerhalb von 24 Stunden. Verstöße werden entfernt, Wiederholungstäter gesperrt.",
+    "pointNoAgents": "Offerra ist nur für Privatpersonen — Immobilienbüros und Makler dürfen sie nicht nutzen.",
+    "readFull": "Vollständige Nutzungsbedingungen lesen",
+    "checkLabel": "Ich stimme den Nutzungsbedingungen zu",
+    "mustAccept": "Ohne Zustimmung zu den Nutzungsbedingungen kann Offerra nicht genutzt werden.",
+    "acceptButton": "Zustimmen und weiter",
+    "saving": "Wird gespeichert…",
+    "declineButton": "Ich stimme nicht zu — abmelden"
+  },
+  "block": {
+    "button": "Blockieren",
+    "thisUser": "diesen Nutzer",
+    "confirmTitle": "{{name}} blockieren?",
+    "confirmBody": "Du siehst dann keine Inserate, Suchanfragen, Nachrichten und Bewertungen dieser Person mehr. Sie kann dir nicht schreiben, keine Angebote auf deine Inserate machen, keine Besichtigung anfragen und nicht auf deine Suchanfragen reagieren. Entsperren kannst du jederzeit in den Einstellungen.",
+    "confirmAction": "Blockieren",
+    "doneToast": "{{name}} ist blockiert.",
+    "failedTitle": "Blockieren fehlgeschlagen",
+    "listSection": "BLOCKIERTE NUTZER",
+    "listEmpty": "Du hast niemanden blockiert. Blockieren kannst du bei Inserat, Angebot, Suchanfrage oder im Chat.",
+    "blockedOn": "blockiert am {{date}}",
+    "unblock": "Entsperren",
+    "unblockedToast": "{{name}} ist entsperrt."
+  },
+  "operatorContact": {
+    "section": "KONTAKT ZUM BETREIBER",
+    "hint": "Fragen, Probleme mit dem Konto oder anstößige Inhalte, die sofort geklärt werden müssen:",
+    "openFailedTitle": "Konnte nicht geöffnet werden",
+    "openFailedBody": "Bitte schreib oder ruf manuell an: {{value}}"
+  }
 }

@@ -270,3 +270,79 @@ export function useMyProperties(userId: string | undefined) {
 
   return { items, error, reload };
 }
+
+/**
+ * Zhody k MOJIM dopytom (Rastio, 9.12.2026, B5) — počet na dopyt.
+ *
+ * Počíta ich server tým istým pravidlom, podľa ktorého chodia notifikácie
+ * (`offerra.request_matches_property`), takže číslo v appke a upozornenia
+ * sa nikdy nerozídu. Seed inzeráty sa nerátajú (C3).
+ */
+export function useMyRequestMatchCounts(userId: string | undefined) {
+  const [counts, setCounts] = useState<Map<string, number>>(new Map());
+  const [error, setError] = useState<string | null>(null);
+
+  const reload = useCallback(async () => {
+    if (!userId) {
+      setCounts(new Map());
+      return;
+    }
+    setError(null);
+    const { data, error: e } = await db().rpc('my_request_match_counts');
+    if (e) {
+      const m = errorText(e);
+      console.log(`[ZHODY] Počty zhôd zlyhali: ${m}`);
+      setError(m);
+      return;
+    }
+    setCounts(
+      new Map(((data ?? []) as { request_id: string; matches: number }[]).map((r) => [r.request_id, r.matches]))
+    );
+  }, [userId]);
+
+  useEffect(() => {
+    void reload();
+  }, [reload]);
+
+  return { counts, error, reload };
+}
+
+/** Zoznam inzerátov, ktoré sedia na môj dopyt (B5). Cudzí dopyt → prázdny. */
+export function useRequestMatches(requestId: string | undefined, enabled: boolean) {
+  const [items, setItems] = useState<PropertyWithMedia[] | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
+
+  const reload = useCallback(async () => {
+    if (!requestId || !enabled) {
+      setItems([]);
+      return;
+    }
+    setError(null);
+    try {
+      const { data: ids, error: e1 } = await db().rpc('request_match_ids', { p_request: requestId });
+      if (e1) throw e1;
+      const list = (ids ?? []) as string[];
+      if (list.length === 0) {
+        setItems([]);
+        return;
+      }
+      const { data, error: e2 } = await db().from('property').select('*').in('id', list);
+      if (e2) throw e2;
+      const rows = await attachOfferStats(await attachMedia((data ?? []) as Property[]));
+      // Poradie zo servera (najnovšie hore), nie náhodné poradie `in()`.
+      const order = new Map(list.map((id, i) => [id, i]));
+      setItems(rows.sort((a, b) => (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0)));
+    } catch (e: unknown) {
+      const m = errorText(e);
+      console.log(`[ZHODY] Zoznam zhôd zlyhal: ${m}`);
+      setError(m);
+      setItems([]);
+    }
+  }, [requestId, enabled]);
+
+  useEffect(() => {
+    void reload();
+  }, [reload]);
+
+  return { items, error, reload };
+}

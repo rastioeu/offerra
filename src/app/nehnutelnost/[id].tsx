@@ -44,6 +44,7 @@ import { DeadlineDecision } from '@/components/deadline-decision';
 import { PropertyTabs } from '@/components/property-tabs';
 import { shareProperty } from '@/components/property-card';
 import { ReportButton } from '@/components/report-button';
+import { BlockButton } from '@/components/block-button';
 import { Badge, Card, ErrorNote, Eyebrow, KeyboardDoneBar, ParamCell, PhotoBadge } from '@/components/ui';
 import { useViewings } from '@/hooks/use-viewings';
 import { useFavoriteIds } from '@/hooks/use-favorites';
@@ -532,6 +533,7 @@ export default function PropertyDetailScreen() {
                 <View style={styles.reportRow}>
                   <ReportButton targetType="PROPERTY" targetId={item.id} label={t('propertyDetail.reportListing')} compact />
                   <ReportButton targetType="USER" targetId={item.owner_id} label={t('propertyDetail.reportUser')} compact />
+                  <BlockButton userId={item.owner_id} nickname={item.owner?.nickname} onBlocked={() => router.back()} />
                   {/* Realitka sa pozná podľa toho, KTO inzeruje, nie podľa
                       jedného inzerátu — preto mieri na používateľa. */}
                   <ReportButton

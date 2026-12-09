@@ -14,6 +14,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { ReportButton } from './report-button';
+import { BlockButton } from './block-button';
 import { Button, Card, ErrorNote, Eyebrow } from '@/components/ui';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
@@ -296,6 +298,14 @@ export function Conversation({
     <Card>
       <Eyebrow>{t('messages.conversationWith', { name: otherName })}</Eyebrow>
 
+      {/* Nahlásenie a blokovanie priamo v konverzácii (App Store 1.2,
+          9.12.2026) — práve tu sa obťažovanie deje. Po zablokovaní mu
+          databáza ďalšiu správu nedovolí poslať. */}
+      <View style={styles.safetyRow}>
+        <ReportButton targetType="USER" targetId={otherId} label={t('propertyDetail.reportUser')} compact />
+        <BlockButton userId={otherId} nickname={otherName} />
+      </View>
+
       <Text style={[styles.note, { color: palette.textMuted }]}>
         {t('messages.conversationHint')}
       </Text>
@@ -377,6 +387,7 @@ function timeOf(language: string, iso: string): string {
 }
 
 const styles = StyleSheet.create({
+  safetyRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: Spacing.md },
   body: { gap: Spacing.md },
   note: { ...Type.caption },
   back: { ...Type.caption, fontWeight: Weight.semibold },

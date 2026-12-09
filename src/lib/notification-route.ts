@@ -61,6 +61,14 @@ export function notificationRoute(
     return { pathname: '/dopyt/[id]', params: { id: requestId } };
   }
 
+  // Zhoda s dopytom (B2/B4). Jednotlivá nesie inzerát → detail inzerátu
+  // (spracuje `switch` nižšie). SÚHRN inzerát nemá: pri jednom dopyte
+  // vedie na ten dopyt (je tam zoznam zhôd), pri viacerých do Profilu,
+  // kde sú všetky moje dopyty aj s počtom zhôd.
+  if (type === 'ZHODA_DOPYTU' && !propertyId) {
+    return requestId ? { pathname: '/dopyt/[id]', params: { id: requestId } } : { pathname: '/profil' };
+  }
+
   if (!propertyId) return null;
 
   switch (type) {
@@ -83,6 +91,7 @@ export function notificationRoute(
     // k inzerátu, o ktorom sa vedie.
     case 'NOVA_SPRAVA':
     case 'NOVA_ZHODA':
+    case 'ZHODA_DOPYTU':
     case 'NOVY_DOPYT_ZODPOVEDA_INZERATU':
       return { pathname: '/nehnutelnost/[id]', params: { id: propertyId } };
 

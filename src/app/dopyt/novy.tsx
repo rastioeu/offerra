@@ -11,8 +11,8 @@
  * Prekladá to `DEMAND_LABEL`; hodnoty v DB sa NEMENIA, inak by sa dopyty
  * prestali párovať s inzerátmi.
  */
-import { Stack, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -24,8 +24,9 @@ import { useToast } from '@/components/toast';
 import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
 import { db, getDemandLabel, getPropertyLabel, REGIONS, type PropertyType, type TransactionType } from '@/lib/property';
-import { Type } from '@/theme/tokens';
+import { Type, Weight } from '@/theme/tokens';
 import { errorText } from '@/lib/errors';
+import { decodeDemandPrefill, numField, suggestedDescription } from '@/lib/demand-prefill';
 
 type AnyType = PropertyType | 'ANY';
 
@@ -44,16 +45,60 @@ export default function NewRequestScreen() {
   const { session } = useSession();
   const myId = session?.user.id;
 
-  const [transaction, setTransaction] = useState<TransactionType>('SALE');
-  const [type, setType] = useState<AnyType>('ANY');
-  const [city, setCity] = useState<string | null>(null);
+  // Predvyplnenie z prázdneho katalógu (A3, Rastio 9.12.2026): čo už
+  // človek povedal filtrom, nemusí písať znova. `useMemo`, lebo počiatočné
+  // hodnoty `useState` sa čítajú len pri prvom renderi.
+  const { prefill: rawPrefill } = useLocalSearchParams<{ prefill?: string }>();
+  const pre = useMemo(() => decodeDemandPrefill(rawPrefill), [rawPrefill]);
+
+  const [transaction, setTransaction] = useState<TransactionType>(pre?.transaction ?? 'SALE');
+  const [type, setType] = useState<AnyType>(pre?.propertyType ?? 'ANY');
+  const [city, setCity] = useState<string | null>(pre?.city ?? null);
   const [district, setDistrict] = useState<string | null>(null);
   const [region, setRegion] = useState<string | null>(null);
-  const [budgetMin, setBudgetMin] = useState('');
-  const [budgetMax, setBudgetMax] = useState('');
-  const [rooms, setRooms] = useState('');
-  const [area, setArea] = useState('');
-  const [description, setDescription] = useState('');
+  const [budgetMin, setBudgetMin] = useState(numField(pre?.budgetMin ?? null));
+  const [budgetMax, setBudgetMax] = useState(numField(pre?.budgetMax ?? null));
+  const [rooms, setRooms] = useState(numField(pre?.roomsMin ?? null));
+  const [area, setArea] = useState(numField(pre?.areaMin ?? null));
+  const [description, setDescription] = useState(() =>
+    pre
+      ? suggestedDescription(
+          pre,
+          {
+            demand: getDemandLabel(t),
+            type: getPropertyLabel(t),
+            anyType: t('dopytNovy.prefillAnyType'),
+            upTo: (amount) => t('dopytNovy.prefillUpTo', { amount }),
+            fromRooms: (count) => t('dopytNovy.prefillFromRooms', { count }),
+          },
+          (n) => `${n.toLocaleString('sk-SK')} €`
+        )
+      : ''
+  );
+
+  // Filter katalógu nesie len názov obce. Okres a kraj si dohľadáme sami —
+  // človek ich nemá vyberať druhýkrát. Ak obec nenájdeme, ostanú prázdne
+  // a dopyt sa páruje podľa mesta; chyba sa zaloguje, nie je tichá.
+  useEffect(() => {
+    if (!pre?.city) return;
+    let alive = true;
+    void (async () => {
+      const { data, error: e } = await db().from('city').select('district, region').eq('name', pre.city).limit(1);
+      if (!alive) return;
+      if (e) {
+        console.log(`[DOPYT] Dohľadanie kraja pre „${pre.city}" zlyhalo: ${errorText(e)}`);
+        return;
+      }
+      const row = (data ?? [])[0] as { district: string; region: string } | undefined;
+      if (row) {
+        setDistrict((d) => d ?? row.district);
+        setRegion((r) => r ?? row.region);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [pre?.city]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -109,6 +154,9 @@ export default function NewRequestScreen() {
         }}
       />
       <FormScreen>
+        {pre ? (
+          <Text style={[styles.prefilled, { color: palette.accentDeep }]}>{t('dopytNovy.prefilledNote')}</Text>
+        ) : null}
         <Text style={[styles.lead, { color: palette.textSecondary }]}>
           {t('dopytNovy.leadPublic')}
         </Text>
@@ -206,4 +254,5 @@ export default function NewRequestScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   lead: { ...Type.bodyMd },
+  prefilled: { ...Type.bodyMd, fontWeight: Weight.semibold },
 });

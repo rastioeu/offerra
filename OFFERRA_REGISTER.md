@@ -6620,6 +6620,160 @@ existujúce REJECTED seed inzeráty, rozložené podľa regiónu/typu.
 
 ---
 
+## Fáza 34 — Prázdne stavy ako vstupná brána + párovanie dopytov (9.12.2026, Rastio)
+
+**Zadanie:** každý prázdny stav má previesť k dopytu; nové inzeráty sa
+párujú s dopytmi a autorom chodí notifikácia; seed sa zatiaľ nemaže.
+**Zmena oproti zadaniu (Rastio, ten istý deň): NIE OTA — ide do buildu
+1.4.0 na App Store review** (guideline 4.2, „prázdna škrupina").
+
+**VYŽADUJE NOVÝ BUILD** (rozhodnutie Rastia; technicky je to len JS + DB,
+natívny modul nepribudol, `package.json` ani `app.json` sa nezmenili —
+`git diff --stat package.json app.json` prázdny). Verzia sa NEbumpla teraz:
+zvýšenie `version` by odstrihlo OTA od buildu #6 (§9); bumpne sa v kroku
+build 1.4.0 (7) po „OK SUBMIT".
+
+### 34.1 Zoznam prázdnych stavov (A1) — odovzdaný Rastiovi pred začatím
+Katalóg bez filtra · katalóg s filtrom (kraj/mesto/cena/typ/predaj/prenájom)
+· **mapa s 0 výsledkami (predtým prázdna mapa bez slova)** · filter „len
+obľúbené" · tab Dopyty bez/s filtrom · Pridať → Moje inzeráty · Profil
+(moje inzeráty, obľúbené, moje ponuky, moje dopyty — predtým len sivý text)
+· Oznámenia (predtým bez tlačidla) · detail dopytu (oslovenia + nové Zhody)
+· detail inzerátu (ponuky/správy/obhliadky/aktivita) · Nastavenia →
+Zablokovaní · admin zoznamy a výber obce (ponechané — nie vstupná brána).
+
+### 34.2 Prázdne stavy s výzvou (A2–A4) — 🟡 KÓD HOTOVÝ, ČAKÁ VIZUÁLNE OVERENIE
+- `EmptyState`: nadpis (navy) · čo sa stalo · **čo z toho mám** (`benefit`,
+  navy tučne) · výrazné terakotové tlačidlo · vedľajší odkaz. Ikona v
+  terakotovom krúžku (`accentSoft`/`accentDeep`), karta s rámikom.
+- `EmptyNote` (karty v Profile) dostal akciu „… →".
+- Katalóg: filter bez výsledku → „Tu zatiaľ nič nie je" / „V lokalite X
+  momentálne nemáme žiadny inzerát." / „Zadaj dopyt a dáme ti vedieť hneď,
+  ako nejaký pribudne." / **Zadať dopyt** (+ „Zrušiť filtre").
+  Odchýlka: „V <lokalita>" → „V lokalite X" — názvy obcí nevieme spoľahlivo
+  skloňovať („V Bratislava").
+- **Detail inzerátu (ponuky/správy/obhliadky) ostal s vetou, nie s ďalším
+  tlačidlom** — akčné tlačidlo je na tej istej obrazovke; druhé by bola
+  presne chyba z Fázy 32 (duplicitné tlačidlá). Rovnako Pridať → Moje
+  inzeráty (tlačidlá „Pridať" sú priamo nad zoznamom).
+
+### 34.3 Predvyplnený dopyt z filtra (A3) — ✅ LOGIKA OVERENÁ (Node 17/17), 🟡 TOK NA TELEFÓNE
+`src/lib/demand-prefill.ts` (`npx --yes tsx scripts/check-demand-prefill.ts`
+17/17): typ obchodu, typ, obec, cena od/do → rozpočet, izby, výmera, voľný
+text; podvrhnutý/pokazený parameter sa zahodí. `dopyt/novy.tsx` prečíta
+`prefill`, kraj a okres dohľadá z `offerra.city`, popis (v DB povinný)
+predvyplní návrhom → **človek nemusí nič písať**, len „Zverejniť".
+
+### 34.4 Párovanie a notifikácie (B1–B5, C3) — ✅ OVERENÉ RUNTIME (22/22)
+`scripts/apply-request-matching.mjs` (Management API, HTTP 201):
+`request_matches_property()` (jediné pravidlo — trigger aj počítadlo),
+typ `ZHODA_DOPYTU`, `request_match`, `profile.lang`, `send_match_digest()`
++ pg_cron `offerra-match-digest` `0 19 * * *` (20:00 SEČ), RPC
+`my_request_match_counts` / `request_match_ids`, seed vylúčený aj zo
+starých `NOVA_ZHODA` / `NOVY_DOPYT_ZODPOVEDA_INZERATU`.
+
+`node scripts/check-request-matching.mjs` → **22/22** (testovacie účty
+`@offerra-test.invalid`, po behu zmazané):
+presná zhoda ✓ · +9,5 % a o izbu menej ✓ · bez ceny ✓ · +15 % ✗ · prenájom
+na „kúpim" ✗ · seed ✗ · 3× IHNED + 2× čaká · text EN „Apartment in …,
+180 000 € – take a look while it's fresh." · `property_id` v notifikácii ·
+vypnutie typu **cez REST ako používateľ** (201) → 0 notifikácií · súhrn „2
+more listings…" s `request_id` · počítadlo 5 ako prihlásený · cudzí dopyt 0.
+
+SELECT nad ostrými dátami: zhody na seed = 0, notifikácie na seed od
+nasadenia = 0; cron job je presne 1.
+
+Smerovanie po ťuknutí (`scripts/check-notification-route.ts` 6/6): zhoda →
+detail inzerátu; súhrn → detail dopytu (1 dopyt) / Profil (viac).
+🟡 **Doručenie push na telefón nie je overené** — v DB vznikol riadok
+`notification` a volanie `send_expo_push`; či príde na iPhone, overí Rastio.
+
+### 34.5 Seed — podmienka mazania (C1, C2) — ✅ ZAPÍSANÉ
+**`scripts/purge-seed.ts` sa spustí AŽ keď počet reálnych ACTIVE inzerátov
+(`is_seed = false`) je ≥ 10.** Dovtedy seed ostáva so štítkom UKÁŽKA.
+Stav 9.12.2026: reálne ACTIVE = **1**, seed ACTIVE = 46. Toto nahrádza
+„MUSIA sa zmazať pred verejným štartom" z 33.18 (rozhodnutie Rastia).
+
+### 34.6 §10 kontrola karty — ✅
+`check-deadline.ts` OK; dáta: 5 z 47 ACTIVE má uzávierku v budúcnosti;
+„Pridané [dátum]" na karte nezmenené (`property-card.tsx:274`).
+
+## Fáza 35 — App Store review blokery, Fáza 1 zadania (9.12.2026, Rastio)
+
+**VYŽADUJE NOVÝ BUILD** (ide do 1.4.0). DB časť je už nasadená naostro
+(`scripts/apply-appstore-moderation.mjs`, HTTP 201) a je spätne
+kompatibilná s buildom #6 — **jediná viditeľná zmena pre #6: adminom
+chodí upozornenie na každé nové nahlásenie.**
+
+### 35.1 Mazanie účtu (5.1.1(v)) — ✅ OVERENÉ RUNTIME (časť 31/31)
+**Čo chýbalo:** `delete_my_account()` robil `delete from auth.users` —
+mazal **zdieľané prihlásenie** (s ním kaskádou MUTARK `public.profiles`)
+a pri Famiglia používateľovi by padol na FK; **súbory fotiek v storage
+nemazal vôbec** (SQL to nevie — `storage.protect_delete`).
+**Ako je to teraz:** `src/lib/account.ts` najprv rekurzívne zmaže
+`offerra-media/<uid>/…` cez Storage API a skontroluje, že nič neostalo;
+až potom `delete_my_account()` zmaže `offerra.profile` (kaskáda celej
+schémy; väzby NO ACTION — `closed_offer_id`, `admin_action_log`,
+`app_config` — sa najprv uvoľnia; nahlásenia na tohto človeka sa zmažú).
+**Prihlásenie sa nemaže:** MUTARK trigger `handle_new_user` dáva KAŽDÉMU
+účtu MUTARK profil, takže funkcia vždy vráti `OFFERRA_ONLY` (vetva `FULL`
+existuje pre prípad, že by ten trigger zmizol).
+Dôkaz (`node scripts/check-appstore-moderation.mjs`): pred zmazaním URL
+fotky HTTP 200 `image/jpeg` → po zmazaní **HTTP 400 po 61 s** (CDN chvíľu
+drží kópiu); SELECT `profile/property/media/storage.objects = 0`,
+`auth.users = 1`, MUTARK profil = 1; po novom prihlásení `my_profile()` = []
+→ appka začne registráciou od nuly, staré dáta sa nedajú obnoviť.
+🟡 Rastio: Nastavenia → Zmazať účet na TESTOVACOM účte (nie svojom) —
+dve potvrdenia, odhlásenie, po novom prihlásení prezývka od nuly.
+
+### 35.2 Moderovanie (1.2) — ✅ DB OVERENÁ RUNTIME, 🟡 UI
+- **Blokovanie používateľom — CHÝBALO, dorobené.** `offerra.user_block` +
+  RESTRICTIVE politiky (property/buyer_request/message/rating SELECT;
+  property_offer/viewing/request_outreach INSERT) + kontrola v
+  `send_message()`. Runtime: po blokovaní A nevidí inzerát, dopyt ani staré
+  správy B; B nepošle správu (403 „Tento používateľ si neželá…"), nedá
+  ponuku (403 RLS), nepožiada o obhliadku (403); B nevie blokovať v mene A
+  (403); odblokovanie vráti viditeľnosť. Tlačidlo „Zablokovať" vedľa
+  „Nahlásiť používateľa" v detaile inzerátu, v ponukách, v detaile dopytu
+  (tam pribudlo aj nahlásenie autora) a v konverzácii; zoznam s
+  odblokovaním v Nastaveniach.
+- **Nahlásenie inzerátu/ponuky/používateľa — existovalo** (Fáza 11/17).
+- **Súhlas s podmienkami — CHÝBAL** (len pasívna veta na prihlásení).
+  Dorobené: `profile.terms_accepted_at` (zápis 204, čítanie len cez
+  `my_profile()`; cudzí 403), políčko na prezývke, brána → `/podmienky`
+  pre staré účty (vrátane demo účtu recenzenta), Node test brány 22/22.
+  Podmienky SK/EN/DE: nulová tolerancia, blokovanie, 24 h.
+- **Kontakt na prevádzkovateľa — CHÝBAL** (bol len vlastný kontakt
+  používateľa). Nastavenia → kontakt@offerra.sk, +421 944 357 671
+  (MX offerra.sk existuje — websupport; schránku overiť neviem).
+- **Admin skrytie nahláseného — existovalo** (`admin_resolve_report`,
+  `p_hide`). **Upozornenie adminom na nové nahlásenie — CHÝBALO**, dorobené
+  (trigger; runtime 2/2 adminom, v rollback bloku).
+- **Nájdená chyba:** odkaz na Podmienky/Súkromie z prihlásenia brána
+  okamžite vrátila na `/login` (segment `legal` nebol výnimka). Opravené +
+  test. 🟡 Rastio: na prihlásení ťukni „Podmienky používania" — musí ostať
+  otvorený dokument.
+
+### 35.3 Sign in with Apple + Google (4.8) — 🟡
+Oba sú v appke (Fáza 0.17/0.18). DB: Offerra účty cez Apple 3 (posledné
+prihlásenie 28.9.2026), cez Google 2 (16.9.2026) — fungovali, na builde
+1.4.0 to overí Rastio: odhlásiť sa → „Pokračovať cez Apple", potom to isté
+s Google.
+
+### 35.4 Štítok UKÁŽKA (1.4) — 🟡
+Detail inzerátu a karta dopytu ho mali; **na karte v katalógu CHÝBAL** —
+dorobený ako prvý štítok na fotke (výstražný tón). Doplnený aj v detaile
+dopytu. Rastio: v katalógu musí byť UKÁŽKA vidieť na každej seed karte.
+
+### 35.5 Ostatné
+`how-it-works` (blokovanie, 24 h; zhody s dopytmi) a `changelog` (dva
+záznamy 1.4.0) upravené v tom istom kroku. Typecheck exit 0, i18n 16/16,
+realtime 20/20, `.channel(` mimo povolených súborov len v komentároch.
+`docs/terms.html` pregenerovaný; **web offerra.sk (repo `offerra_web`)
+ešte nie** — patrí do Fázy 2 (Support URL).
+
+---
+
 ## Rozsah appky — upresnenie (7.8.2026)
 
 Rastio: **iba nehnuteľnosti**, ale obe strany trhu a oba typy obchodu —

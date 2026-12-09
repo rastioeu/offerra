@@ -26,6 +26,9 @@ import type { LanguageCode } from '@/i18n';
 /** Zmena kontaktu = zmena na JEDNOM mieste, aj pre web aj pre appku. */
 export const LEGAL_CONTACT_EMAIL = 'rastioeu@protonmail.com';
 export const LEGAL_OPERATOR = 'Rastislav Janek';
+/** Kontakt na podporu — v appke (Nastavenia) aj na offerra.sk/podpora. */
+export const SUPPORT_EMAIL = 'kontakt@offerra.sk';
+export const SUPPORT_PHONE = '+421 944 357 671';
 export const LEGAL_UPDATED = '9. augusta 2026';
 
 export type LegalSection = { heading: string; paragraphs: string[] };
@@ -438,7 +441,10 @@ export const TERMS: Record<LanguageCode, LegalDoc> = {
         paragraphs: [
           'Klamlivé, podvodné alebo neexistujúce inzeráty.',
           'Cudzie fotografie bez práva ich použiť.',
-          'Obťažovanie, urážky, nenávistný prejav a zverejňovanie osobných údajov iných ľudí.',
+          'Platí NULOVÁ TOLERANCIA nevhodného obsahu a obťažujúcich používateľov. Takýto obsah bude odstránený ' +
+            'a jeho autor zablokovaný.',
+          'Obťažovanie, urážky, vyhrážky, nenávistný prejav, sexuálny alebo násilný obsah a zverejňovanie ' +
+            'osobných údajov iných ľudí.',
           'Spam, reklama nesúvisiaca s nehnuteľnosťou a pokusy o obchádzanie pravidiel aplikácie.',
           'Zakladanie viacerých účtov s cieľom obísť limit zverejnených inzerátov alebo zákaz sprostredkovateľov.',
           'Automatizované sťahovanie obsahu a zásahy do fungovania služby.',
@@ -448,7 +454,9 @@ export const TERMS: Record<LanguageCode, LegalDoc> = {
         heading: 'Nahlasovanie a moderovanie',
         paragraphs: [
           'Inzerát, ponuku aj používateľa je možné nahlásiť priamo v aplikácii.',
-          'Nič sa nemaže automaticky. Nahlásenie posudzuje človek.',
+          'Každý používateľ môže iného používateľa zablokovať. Zablokovaný mu potom nemôže písať, dávať ponuky ' +
+            'na jeho inzeráty, žiadať o obhliadku ani reagovať na jeho dopyt, a blokujúci prestane vidieť jeho obsah.',
+          'Nič sa nemaže automaticky. Nahlásenie posudzuje človek, a to do 24 hodín od nahlásenia.',
           'Správca môže inzerát skryť z katalógu alebo zmazať a používateľa zablokovať. Skrytý inzerát ostáva ' +
             'viditeľný svojmu vlastníkovi aj s dôvodom.',
         ],
@@ -536,7 +544,9 @@ export const TERMS: Record<LanguageCode, LegalDoc> = {
         paragraphs: [
           'Deceptive, fraudulent, or non-existent listings.',
           "Other people's photos without the right to use them.",
-          "Harassment, insults, hate speech, and publishing other people's personal data.",
+          'There is ZERO TOLERANCE for objectionable content and abusive users. Such content will be removed ' +
+            'and its author blocked.',
+          "Harassment, insults, threats, hate speech, sexual or violent content, and publishing other people's personal data.",
           "Spam, advertising unrelated to real estate, and attempts to circumvent the app's rules.",
           'Creating multiple accounts to get around the listing limit or the ban on intermediaries.',
           'Automated scraping of content and interference with the operation of the service.',
@@ -546,7 +556,10 @@ export const TERMS: Record<LanguageCode, LegalDoc> = {
         heading: 'Reporting and moderation',
         paragraphs: [
           'A listing, an offer, and a user can all be reported directly in the app.',
-          'Nothing is deleted automatically. A human reviews every report.',
+          'Any user can block another user. The blocked user can then no longer message them, make offers on ' +
+            'their listings, request viewings or respond to their requests, and the blocking user stops seeing ' +
+            'their content.',
+          'Nothing is deleted automatically. A human reviews every report within 24 hours.',
           'An administrator may hide a listing from the catalog or delete it, and suspend a user. A hidden ' +
             'listing remains visible to its owner, along with the reason.',
         ],
@@ -639,8 +652,10 @@ export const TERMS: Record<LanguageCode, LegalDoc> = {
         paragraphs: [
           'Irreführende, betrügerische oder nicht existierende Inserate.',
           'Fremde Fotos ohne Nutzungsrecht.',
-          'Belästigung, Beleidigungen, Hassrede und die Veröffentlichung personenbezogener Daten anderer ' +
-            'Menschen.',
+          'Es gilt NULL TOLERANZ für anstößige Inhalte und missbräuchliche Nutzer. Solche Inhalte werden ' +
+            'entfernt und ihre Urheber gesperrt.',
+          'Belästigung, Beleidigungen, Drohungen, Hassrede, sexuelle oder gewalttätige Inhalte und die ' +
+            'Veröffentlichung personenbezogener Daten anderer Menschen.',
           'Spam, Werbung ohne Bezug zu Immobilien und Versuche, die Regeln der App zu umgehen.',
           'Anlegen mehrerer Konten, um das Limit veröffentlichter Inserate oder das Vermittlerverbot zu ' +
             'umgehen.',
@@ -651,7 +666,10 @@ export const TERMS: Record<LanguageCode, LegalDoc> = {
         heading: 'Meldung und Moderation',
         paragraphs: [
           'Ein Inserat, ein Angebot und ein Nutzer können direkt in der App gemeldet werden.',
-          'Nichts wird automatisch gelöscht. Jede Meldung wird von einem Menschen geprüft.',
+          'Jeder Nutzer kann einen anderen Nutzer blockieren. Der blockierte Nutzer kann ihm dann nicht mehr ' +
+            'schreiben, keine Angebote auf seine Inserate machen, keine Besichtigung anfragen und nicht auf seine ' +
+            'Suchanfragen reagieren; der Blockierende sieht dessen Inhalte nicht mehr.',
+          'Nichts wird automatisch gelöscht. Jede Meldung wird innerhalb von 24 Stunden von einem Menschen geprüft.',
           'Ein Administrator kann ein Inserat aus dem Katalog ausblenden oder löschen und einen Nutzer ' +
             'sperren. Ein ausgeblendetes Inserat bleibt für seinen Eigentümer samt Begründung sichtbar.',
         ],

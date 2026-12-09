@@ -188,6 +188,10 @@ export function PropertyCard({
           </View>
         )}
         <View style={styles.badges}>
+          {/* UKÁŽKA ako PRVÝ štítok priamo na fotke (Rastio, 9.12.2026,
+              App Store 1.4) — seed inzerát musí byť rozpoznateľný už
+              v katalógu, nie až v detaile. Výstražný tón, nie navy. */}
+          {item.is_seed ? <Badge text={t('propertyDetail.sampleBadge')} tone="warning" /> : null}
           <Badge text={getTransactionLabel(t)[item.transaction_type].toUpperCase()} tone="navy" />
           <Badge text={getPropertyLabel(t)[item.property_type]} tone="onPhoto" />
           {/* „Tvoj inzerát" vidí LEN vlastník — porovnáva sa na klientovi

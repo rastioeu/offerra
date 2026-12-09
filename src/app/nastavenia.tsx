@@ -3,10 +3,10 @@
  *
  * Profil = kto som. Nastavenia = ako sa appka správa.
  *
- * MUTARK maže účet edge funkciou `delete-account`. Offerra to robí SQL
- * funkciou `offerra.delete_my_account()` — nepotrebuje samostatný deploy
- * a testuje sa rovnako ako zvyšok schémy. Kaskády zmažú profil, inzeráty,
- * fotky, ponuky aj dopyty.
+ * Zmazanie účtu: `lib/account.ts` — najprv súbory fotiek cez Storage API,
+ * potom `offerra.delete_my_account()` (kaskáda celej schémy `offerra`).
+ * Zdieľané prihlásenie s MUTARK/Famiglia sa zmaže len keď ho nič iné
+ * nepoužíva (9.12.2026).
  */
 import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
@@ -23,6 +23,9 @@ import { useTheme, useThemeMode, getThemeModeLabel, type ThemeMode } from '@/hoo
 import { signOut } from '@/lib/auth';
 import { disablePushOnThisDevice, enablePush, getPushStatus, type PushStatus } from '@/lib/push';
 import { db } from '@/lib/property';
+import { deleteMyAccount } from '@/lib/account';
+import { BlockedUsersCard } from '@/components/blocked-users-card';
+import { OperatorContactCard } from '@/components/operator-contact-card';
 import { supabase } from '@/lib/supabase';
 import { Radius, Spacing, Type, Weight } from '@/theme/tokens';
 import { errorText } from '@/lib/errors';
@@ -102,8 +105,9 @@ export default function NastaveniaScreen() {
     if (busy) return;
     setBusy(true);
     try {
-      const { error } = await db().rpc('delete_my_account');
-      if (error) throw error;
+      if (!session?.user.id) throw new Error(t('nastavenia.notSignedIn'));
+      // Fotky v úložisku aj dáta — poradie a dôvody v `lib/account.ts`.
+      await deleteMyAccount(session.user.id);
       // Session už nemá za kým existovať — lokálne ju treba zahodiť tiež.
       await supabase.auth.signOut().catch(() => undefined);
       Alert.alert(t('nastavenia.accountDeletedTitle'), t('nastavenia.accountDeletedBody'));
@@ -258,6 +262,11 @@ export default function NastaveniaScreen() {
             disabled={exporting}
           />
         </Card>
+
+        {/* Zablokovaní používatelia + kontakt na prevádzkovateľa
+            (App Store guideline 1.2, 9.12.2026). */}
+        <BlockedUsersCard />
+        <OperatorContactCard />
 
         <Card>
           <Text style={[styles.section, { color: palette.textMuted }]}>{t('nastavenia.accountSection')}</Text>

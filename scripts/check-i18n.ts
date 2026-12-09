@@ -66,6 +66,7 @@ const SK_ONLY_KEYS = new Set([
   'myListingRow.offersFew',
   'dopyty.countFew',
   'offerValidity.pickerDaysFew',
+  'requestMatches.countFew',
 ]);
 
 /**

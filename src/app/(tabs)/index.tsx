@@ -30,6 +30,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { useTranslation } from '@/i18n';
 import type { CatalogSort } from '@/lib/property';
 import { EMPTY_FILTER, isFilterEmpty, type CatalogFilter } from '@/lib/search';
+import { encodeDemandPrefill, filterToDemandPrefill } from '@/lib/demand-prefill';
 import { Spacing, Type, Weight } from '@/theme/tokens';
 
 export default function NehnutelnostiScreen() {
@@ -98,6 +99,58 @@ export default function NehnutelnostiScreen() {
     </View>
   );
 
+  // PRÁZDNY KATALÓG = VSTUPNÁ BRÁNA K DOPYTU (Rastio, 9.12.2026, A2/A3).
+  // Na štarte bude v mnohých krajoch nula inzerátov; kto príde a uvidí
+  // prázdno, nevráti sa. Preto každá vetva vedie k dopytu — ten nič
+  // nevyžaduje vlastniť — a pri filtri sa doňho prenesie všetko, čo
+  // človek už vybral (`demand-prefill.ts`), nič sa nepíše znova.
+  // JEDEN prvok pre zoznam aj mapu, aby sa dve kópie časom nerozišli.
+  const openDemand = (f: CatalogFilter | null) =>
+    router.push(
+      f
+        ? { pathname: '/dopyt/novy', params: { prefill: encodeDemandPrefill(filterToDemandPrefill(f)) } }
+        : '/dopyt/novy'
+    );
+  const emptyState =
+    items?.length === 0 && !error ? (
+      filter.onlyFavorites ? (
+        <EmptyState
+          icon="heart"
+          title={t('catalog.favEmptyTitle')}
+          body={t('catalog.favEmptyBody')}
+          benefit={t('catalog.favEmptyBenefit')}
+          actionTitle={t('catalog.favEmptyAction')}
+          onAction={() => setFilter({ ...filter, onlyFavorites: null })}
+        />
+      ) : isFilterEmpty(filter) ? (
+        <EmptyState
+          icon="house"
+          title={t('catalog.emptyTitle')}
+          body={t('catalog.emptyBody')}
+          benefit={t('catalog.emptyBenefit')}
+          actionTitle={t('catalog.createDemand')}
+          onAction={() => openDemand(null)}
+          secondaryTitle={t('catalog.emptyAction')}
+          onSecondary={() => router.push('/pridat')}
+        />
+      ) : (
+        <EmptyState
+          icon="magnifyingglass"
+          title={t('catalog.emptyTitle')}
+          body={
+            filter.city
+              ? t('catalog.noMatchInPlace', { place: filter.city })
+              : t('catalog.noMatchInSelection')
+          }
+          benefit={t('catalog.noMatchBenefit')}
+          actionTitle={t('catalog.createDemand')}
+          onAction={() => openDemand(filter)}
+          secondaryTitle={t('catalog.noMatchAction')}
+          onSecondary={() => setFilter({ ...EMPTY_FILTER })}
+        />
+      )
+    ) : null;
+
   // Mapa NESMIE byť v ScrollView — posúvanie mapy prstom by si so
   // scrollovaním stránky navzájom kradlo gesto. Preto je to samostatná
   // vetva, ktorá vyplní zvyšok obrazovky.
@@ -119,10 +172,16 @@ export default function NehnutelnostiScreen() {
           />
           <ErrorNote error={error} />
         </View>
-        <PropertyMap
-          items={items ?? []}
-          onPress={(id) => router.push({ pathname: '/nehnutelnost/[id]', params: { id } })}
-        />
+        {/* Prázdna mapa bez slova bola presne ten stav „nestane sa nič" —
+            pri nule výsledkov ide namiesto mapy rovnaká výzva ako v zozname. */}
+        {emptyState ? (
+          <ScrollView contentContainerStyle={styles.scroll}>{emptyState}</ScrollView>
+        ) : (
+          <PropertyMap
+            items={items ?? []}
+            onPress={(id) => router.push({ pathname: '/nehnutelnost/[id]', params: { id } })}
+          />
+        )}
       </SafeAreaView>
     );
   }
@@ -151,25 +210,7 @@ export default function NehnutelnostiScreen() {
           </>
         ) : null}
 
-        {items?.length === 0 && !error ? (
-          isFilterEmpty(filter) ? (
-            <EmptyState
-              icon="house"
-              title={t('catalog.emptyTitle')}
-              body={t('catalog.emptyBody')}
-              actionTitle={t('catalog.emptyAction')}
-              onAction={() => router.push('/pridat')}
-            />
-          ) : (
-            <EmptyState
-              icon="magnifyingglass"
-              title={t('catalog.noMatchTitle')}
-              body={t('catalog.noMatchBody')}
-              actionTitle={t('catalog.noMatchAction')}
-              onAction={() => setFilter({ ...EMPTY_FILTER })}
-            />
-          )
-        ) : null}
+        {emptyState}
 
         {items?.map((item) => (
           <PropertyCard

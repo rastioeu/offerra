@@ -31,6 +31,7 @@ import { useRatings } from '@/hooks/use-ratings';
 import { Avatar } from './avatar';
 import { OfferCountdownText } from './offer-countdown';
 import { ReportButton } from './report-button';
+import { BlockButton } from './block-button';
 
 export function OfferList({
   offers,
@@ -127,6 +128,7 @@ export function OfferList({
                 <View style={styles.reports}>
                   <ReportButton targetType="OFFER" targetId={o.id} label={t('offerList.reportOffer')} compact />
                   <ReportButton targetType="USER" targetId={o.bidder_id} label={t('offerList.reportUser')} compact />
+                  <BlockButton userId={o.bidder_id} nickname={o.bidder?.nickname} />
                   {/* Vlastné tlačidlo, nie položka v zozname dôvodov. Kto ho
                       stlačí, dôvod už povedal — hľadať ho ešte raz je krok
                       navyše presne tam, kde na ňom záleží. */}

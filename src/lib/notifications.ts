@@ -28,6 +28,7 @@ export type NotificationType =
   | 'NOVY_DOPYT_ZODPOVEDA_INZERATU'
   | 'OSLOVENIE_DOPYTU'
   | 'NOVA_ZHODA'
+  | 'ZHODA_DOPYTU'
   | 'ZIADOST_O_OBHLIADKU'
   | 'OBHLIADKA_POTVRDENA'
   | 'OBHLIADKA_ZAMIETNUTA'
@@ -59,6 +60,8 @@ export function getNotificationTypes(
     },
     { type: 'OSLOVENIE_DOPYTU', label: t('notificationTypes.OSLOVENIE_DOPYTU_label'), hint: t('notificationTypes.OSLOVENIE_DOPYTU_hint') },
     { type: 'NOVA_ZHODA', label: t('notificationTypes.NOVA_ZHODA_label'), hint: t('notificationTypes.NOVA_ZHODA_hint') },
+    // Párovanie dopytov (Rastio, 9.12.2026, B3) — vlastný typ, vypína sa samostatne.
+    { type: 'ZHODA_DOPYTU', label: t('notificationTypes.ZHODA_DOPYTU_label'), hint: t('notificationTypes.ZHODA_DOPYTU_hint') },
     { type: 'ZIADOST_O_OBHLIADKU', label: t('notificationTypes.ZIADOST_O_OBHLIADKU_label'), hint: t('notificationTypes.ZIADOST_O_OBHLIADKU_hint') },
     { type: 'OBHLIADKA_POTVRDENA', label: t('notificationTypes.OBHLIADKA_POTVRDENA_label'), hint: t('notificationTypes.OBHLIADKA_POTVRDENA_hint') },
     { type: 'OBHLIADKA_ZAMIETNUTA', label: t('notificationTypes.OBHLIADKA_ZAMIETNUTA_label'), hint: '' },

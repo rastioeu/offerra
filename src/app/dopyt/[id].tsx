@@ -16,10 +16,13 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DemandMessages } from '@/components/demand-messages';
 import { ModalScreen } from '@/components/modal-screen';
+import { ReportButton } from '@/components/report-button';
+import { BlockButton } from '@/components/block-button';
 
 import { Badge, Button, Card, ErrorNote, Field, KeyboardDoneBar } from '@/components/ui';
 import { useMyOutreach, useOutreach, useRequest } from '@/hooks/use-offers';
-import { useMyProperties } from '@/hooks/use-properties';
+import { useMyProperties, useRequestMatches } from '@/hooks/use-properties';
+import { matchCountLabel } from '@/lib/labels';
 import { useSession } from '@/hooks/use-session';
 import { useToast } from '@/components/toast';
 import { useTheme } from '@/hooks/use-theme';
@@ -51,6 +54,9 @@ export default function RequestDetailScreen() {
   const [busy, setBusy] = useState(false);
 
   const isMine = Boolean(myId && item && item.user_id === myId);
+  // Zhody k MÔJMU dopytu (B5) — inzeráty, ktoré naň sedia podľa toho
+  // istého pravidla, podľa ktorého chodia upozornenia.
+  const { items: matches, error: matchesError } = useRequestMatches(id, isMine);
   const activeProperties = (myProperties ?? []).filter((p) => p.status === 'ACTIVE');
   const alreadySent = new Set(outreach.map((o) => o.property_id));
 
@@ -112,6 +118,7 @@ export default function RequestDetailScreen() {
             <View style={styles.badges}>
               <Badge text={getDemandLabel(t)[item.transaction_type].toUpperCase()} tone="accent" />
               {item.property_type ? <Badge text={getPropertyLabel(t)[item.property_type as PropertyType]} /> : null}
+              {item.is_seed ? <Badge text={t('dopyty.sample')} tone="warning" /> : null}
             </View>
 
             <Text style={[styles.budget, { color: palette.primary }]}>
@@ -123,6 +130,15 @@ export default function RequestDetailScreen() {
                 date: formatDate(language, item.created_at),
               })}
             </Text>
+
+            {/* Nahlásenie a blokovanie autora dopytu (App Store 1.2,
+                9.12.2026) — dopyt je obsah od používateľa ako inzerát. */}
+            {!isMine && myId ? (
+              <View style={styles.reportRow}>
+                <ReportButton targetType="USER" targetId={item.user_id} label={t('propertyDetail.reportUser')} compact />
+                <BlockButton userId={item.user_id} nickname={item.author?.nickname} onBlocked={() => router.back()} />
+              </View>
+            ) : null}
 
             <Card>
               <Text style={[styles.section, { color: palette.textMuted }]}>{t('dopytDetail.whatSeekingSection')}</Text>
@@ -150,6 +166,42 @@ export default function RequestDetailScreen() {
               myId={myId}
               isMine={isMine}
             />
+
+            {isMine ? (
+              <Card>
+                <Text style={[styles.section, { color: palette.textMuted }]}>
+                  {matches === undefined ? t('requestMatches.section') : matchCountLabel(t, language, matches.length).toUpperCase()}
+                </Text>
+                <ErrorNote error={matchesError} />
+                {matches && matches.length === 0 ? (
+                  <Text style={[styles.desc, { color: palette.textMuted }]}>{t('requestMatches.empty')}</Text>
+                ) : null}
+                {(matches ?? []).map((p) => (
+                  <Pressable
+                    key={p.id}
+                    accessibilityRole="button"
+                    onPress={() => router.push({ pathname: '/nehnutelnost/[id]', params: { id: p.id } })}
+                    style={({ pressed }) => [
+                      styles.outreach,
+                      { borderColor: palette.border, backgroundColor: pressed ? palette.surfacePressed : 'transparent' },
+                    ]}>
+                    <Text style={[styles.desc, { color: palette.textPrimary, fontWeight: Weight.semibold }]} numberOfLines={1}>
+                      {p.title || getPropertyLabel(t)[p.property_type]}
+                    </Text>
+                    <Text style={[styles.hint, { color: palette.textMuted }]}>
+                      {[
+                        p.city,
+                        formatRooms(t, language, p.rooms),
+                        formatArea(p.area_m2),
+                        formatPrice(t, p.asking_price_hint, p.transaction_type) ?? t('dopytDetail.priceNotGiven'),
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </Text>
+                  </Pressable>
+                ))}
+              </Card>
+            ) : null}
 
             {isMine ? (
               <Card>
@@ -323,6 +375,7 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
+  reportRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: Spacing.md },
   safe: { flex: 1 },
   scroll: { padding: Spacing.lg, gap: Spacing.md, paddingBottom: Spacing.xxl },
   spinner: { marginTop: Spacing.xxl },

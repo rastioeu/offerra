@@ -8,6 +8,7 @@
  * `offerra.profile`, takže bez profilu sa nedá ani inzerovať, ani ponúkať.
  * Táto obrazovka je len pohodlná cesta k tomu istému pravidlu.
  */
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -28,6 +29,7 @@ export default function PrezyvkaScreen() {
   const { session } = useSession();
   const userId = session?.user.id;
   const { reload } = useProfile();
+  const router = useRouter();
 
   // Meno vie povedať Apple aj Google — netreba ho ťukať od nuly
   // (Rastio, 9.8.2026). Je to NÁVRH, nie zámok: pole ostáva bežné.
@@ -47,6 +49,7 @@ export default function PrezyvkaScreen() {
   const [error, setError] = useState<string | null>(null);
   const [adult, setAdult] = useState(false);
   const [ownName, setOwnName] = useState(false);
+  const [terms, setTerms] = useState(false);
 
   const trimmed = nickname.trim();
   const tooShort = trimmed.length > 0 && trimmed.length < 3;
@@ -72,6 +75,11 @@ export default function PrezyvkaScreen() {
       setError(t('nickname.ownNameRequired'));
       return;
     }
+    // Výslovný súhlas s Podmienkami (App Store 1.2, 9.12.2026).
+    if (!terms) {
+      setError(t('terms.mustAccept'));
+      return;
+    }
     setBusy(true);
     setError(null);
     const problem = await saveProfile(
@@ -87,6 +95,7 @@ export default function PrezyvkaScreen() {
         // Rovnaký dôvod ako pri veku: pri spore je podstatné KEDY to človek
         // potvrdil, nie len že áno.
         agent_declaration_at: new Date().toISOString(),
+        terms_accepted_at: new Date().toISOString(),
       },
       true
     );
@@ -167,6 +176,19 @@ export default function PrezyvkaScreen() {
           hint={t('nickname.ownNameHint')}
         />
 
+        <CheckRow
+          checked={terms}
+          onToggle={() => setTerms((v) => !v)}
+          label={t('terms.checkLabel')}
+          hint={t('terms.pointZeroTolerance')}
+        />
+        <Text
+          style={[styles.termsLink, { color: palette.link }]}
+          accessibilityRole="link"
+          onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'terms' } })}>
+          {t('terms.readFull')}
+        </Text>
+
         <ErrorNote error={error} />
 
       <Button title={busy ? t('nickname.savingButton') : t('nickname.continueButton')} onPress={submit} disabled={busy} />
@@ -194,5 +216,6 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   tick: { ...Type.bodyMd, fontWeight: Weight.bold },
+  termsLink: { ...Type.bodyMd, fontWeight: Weight.semibold, textDecorationLine: 'underline', marginTop: -Spacing.sm },
   ageText: { ...Type.bodyMd, flexShrink: 1 },
 });

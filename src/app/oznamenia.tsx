@@ -53,7 +53,16 @@ export default function OznameniaScreen() {
         <Text style={[styles.lead, { color: palette.textMuted }]}>{t('oznamenia.lead')}</Text>
 
         {items.length === 0 ? (
-          <EmptyState icon="bell" title={t('oznamenia.emptyTitle')} body={t('oznamenia.emptyBody')} />
+          // Dopyt je najrýchlejší zdroj upozornení — nič nemusíš vlastniť
+          // (Rastio, 9.12.2026, A2).
+          <EmptyState
+            icon="bell"
+            title={t('oznamenia.emptyTitle')}
+            body={t('oznamenia.emptyBody')}
+            benefit={t('oznamenia.emptyBenefit')}
+            actionTitle={t('catalog.createDemand')}
+            onAction={() => router.push('/dopyt/novy')}
+          />
         ) : null}
 
         {items.map((n) => {

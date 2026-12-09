@@ -9,6 +9,7 @@
  * tabuľku to nejde, rola `authenticated` na tie stĺpce nemá SELECT.
  */
 import { Image } from 'expo-image';
+import { EmptyNote } from '@/components/empty-state';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -21,7 +22,8 @@ import { useFavoriteProperties } from '@/hooks/use-favorites';
 import { useMyOffers, useMyOutreach, useRequests } from '@/hooks/use-offers';
 import { useOfferCountdownTick } from '@/hooks/use-offer-countdown-tick';
 import { useProfile, saveProfile } from '@/hooks/use-profile';
-import { useMyProperties } from '@/hooks/use-properties';
+import { useMyProperties, useMyRequestMatchCounts } from '@/hooks/use-properties';
+import { matchCountLabel } from '@/lib/labels';
 import { useSession } from '@/hooks/use-session';
 import { AppHeader } from '@/components/app-header';
 import { MyListingRow } from '@/components/my-listing-row';
@@ -47,6 +49,7 @@ export default function ProfilScreen() {
   const { items: properties } = useMyProperties(userId);
   const { items: offers } = useMyOffers(userId);
   const { items: requests } = useRequests(userId);
+  const { counts: matchCounts } = useMyRequestMatchCounts(userId);
   const { items: myOutreach } = useMyOutreach();
   const { items: favorites } = useFavoriteProperties(userId);
 
@@ -177,7 +180,9 @@ export default function ProfilScreen() {
                 {t('profil.myListingsCount', { count: properties?.length ?? 0 })}
               </Text>
               {(properties ?? []).length === 0 ? (
-                <Text style={[styles.hint, { color: palette.textMuted }]}>{t('profil.noneYet')}</Text>
+                <EmptyNote actionTitle={t('profil.addListingAction')} onAction={() => router.push('/pridat')}>
+                  {t('profil.myListingsEmpty')}
+                </EmptyNote>
               ) : null}
               {(properties ?? []).map((p) => (
                 <MyListingRow
@@ -214,6 +219,7 @@ export default function ProfilScreen() {
             <SectionList
               label={t('profil.favoritesCount', { count: favorites?.length ?? 0 })}
               empty={t('profil.favoritesEmpty')}
+              emptyAction={{ title: t('catalog.favEmptyAction'), onPress: () => router.push('/') }}
               rows={(favorites ?? []).map((p) => ({
                 key: p.id,
                 title: p.title || t('pridat.noTitle'),
@@ -226,6 +232,7 @@ export default function ProfilScreen() {
             <SectionList
               label={t('profil.myOffersCount', { count: offers?.length ?? 0 })}
               empty={t('profil.myOffersEmpty')}
+              emptyAction={{ title: t('catalog.favEmptyAction'), onPress: () => router.push('/') }}
               rows={(offers ?? []).map((o) => {
                 // Živý odpočet platnosti KAŽDEJ mojej ponuky (Rastio,
                 // 2.9.2026) — tu sa `status` posiela SKUTOČNÝ, nie napevno
@@ -257,10 +264,18 @@ export default function ProfilScreen() {
             <SectionList
               label={t('profil.myDemandsCount', { count: requests?.length ?? 0 })}
               empty={t('profil.myDemandsEmpty')}
+              emptyAction={{ title: t('catalog.createDemand'), onPress: () => router.push('/dopyt/novy') }}
               rows={(requests ?? []).map((r) => ({
                 key: r.id,
                 title: r.description?.slice(0, 60) || t('profil.demandFallback'),
-                meta: `${formatBudget(t, r.budget_min, r.budget_max)}${r.city ? ` · ${r.city}` : ''}`,
+                meta: [
+                  formatBudget(t, r.budget_min, r.budget_max),
+                  r.city,
+                  // Počet zhôd (B5) — klik vedie na detail dopytu so zoznamom.
+                  (matchCounts.get(r.id) ?? 0) > 0 ? matchCountLabel(t, language, matchCounts.get(r.id) ?? 0) : null,
+                ]
+                  .filter(Boolean)
+                  .join(' · '),
                 badge: getRequestStatusLabel(t)[r.status],
                 onPress: () => router.push({ pathname: '/dopyt/[id]', params: { id: r.id } }),
               }))}
@@ -284,17 +299,24 @@ export default function ProfilScreen() {
 function SectionList({
   label,
   empty,
+  emptyAction,
   rows,
 }: {
   label: string;
   empty: string;
+  /** Prázdna sekcia nesmie byť slepá ulička (Rastio, 9.12.2026, A2). */
+  emptyAction?: { title: string; onPress: () => void };
   rows: { key: string; title: string; meta: string; metaUrgent?: boolean; badge: string; onPress: () => void }[];
 }) {
   const palette = useTheme();
   return (
     <Card>
       <Text style={[styles.section, { color: palette.textMuted }]}>{label}</Text>
-      {rows.length === 0 ? <Text style={[styles.hint, { color: palette.textMuted }]}>{empty}</Text> : null}
+      {rows.length === 0 ? (
+        <EmptyNote actionTitle={emptyAction?.title} onAction={emptyAction?.onPress}>
+          {empty}
+        </EmptyNote>
+      ) : null}
       {rows.map((r) => (
         <Pressable
           key={r.key}

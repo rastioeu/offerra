@@ -29,6 +29,12 @@ export type GateInput = {
    */
   notifOnboardedAt?: string | null;
   /**
+   * Kedy odsúhlasil Podmienky používania (`profile.terms_accepted_at`).
+   * `null` = neodsúhlasil → `/podmienky`. `undefined` = volajúci to
+   * nevie/nerieši → brána tento krok nevynucuje (staré testy, iné cesty).
+   */
+  termsAcceptedAt?: string | null;
+  /**
    * Videl už niekedy úvodný walkthrough (Rastio, 14.8.2026)?
    * `undefined` = AsyncStorage sa ešte nenačítalo — ČAKÁME, rovnaký
    * princíp ako `profile === undefined` nižšie. Beží PRED prihlásením
@@ -37,7 +43,7 @@ export type GateInput = {
   walkthroughSeen?: boolean;
 };
 
-export type GateDecision = '/walkthrough' | '/login' | '/prezyvka' | '/upozornenia' | '/(tabs)' | null;
+export type GateDecision = '/walkthrough' | '/login' | '/prezyvka' | '/podmienky' | '/upozornenia' | '/(tabs)' | null;
 
 export function decideRoute({
   session,
@@ -45,10 +51,17 @@ export function decideRoute({
   segment,
   profileError,
   notifOnboardedAt,
+  termsAcceptedAt,
   walkthroughSeen,
 }: GateInput): GateDecision {
   // 1. Nevieme, či je niekto prihlásený — nerozhodujeme.
   if (session === undefined) return null;
+
+  // 1b. Právne dokumenty sa musia dať prečítať V KAŽDOM kroku — z
+  //     prihlásenia, z prezývky aj zo súhlasu s podmienkami sa na ne
+  //     odkazuje. Bez tejto výnimky ich brána okamžite vrátila späť
+  //     (nájdené 9.12.2026 pri pridávaní súhlasu s podmienkami).
+  if (segment === 'legal') return null;
 
   // 2. Neprihlásený → najprv walkthrough (len raz, kým nemá session), potom login.
   if (!session) {
@@ -67,6 +80,11 @@ export function decideRoute({
   // 5. Server POTVRDIL, že profil nie je → onboarding, krok 1.
   if (profile === null) return segment === 'prezyvka' ? null : '/prezyvka';
 
+  // 5b. Profil je, ale Podmienky výslovne neodsúhlasil (App Store 1.2,
+  //     9.12.2026). Týka sa to účtov z čias pred týmto krokom — noví ho
+  //     odsúhlasia priamo pri prezývke. Podmienka vstupu, nedá sa preskočiť.
+  if (termsAcceptedAt === null) return segment === 'podmienky' ? null : '/podmienky';
+
   // 6. Profil je, ale krok „Upozornenia" ešte nevidel → onboarding, krok 2.
   //    Je AŽ TU, teda po prezývke: skôr by sa appka pýtala na povolenie
   //    prv, než o sebe čokoľvek povedala. Systémový dialóg sa dá položiť
@@ -78,7 +96,7 @@ export function decideRoute({
   if (!notifOnboardedAt) return segment === 'upozornenia' ? null : '/upozornenia';
 
   // 7. Všetko máme — preč zo všetkých onboardingových obrazoviek.
-  if (segment === 'walkthrough' || segment === 'login' || segment === 'prezyvka' || segment === 'upozornenia') {
+  if (segment === 'walkthrough' || segment === 'login' || segment === 'prezyvka' || segment === 'podmienky' || segment === 'upozornenia') {
     return '/(tabs)';
   }
   return null;

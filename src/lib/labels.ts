@@ -41,3 +41,11 @@ export function getPropertyLabel(t: TFunc): Record<PropertyType, string> {
     OTHER: t('labels.propertyOther'),
   };
 }
+
+/** „3 zhody" pri dopyte (B5). SK má tri tvary, EN/DE dva. */
+export function matchCountLabel(t: TFunc, language: string, n: number): string {
+  if (language === 'sk') {
+    return t(n === 1 ? 'requestMatches.countOne' : n >= 2 && n <= 4 ? 'requestMatches.countFew' : 'requestMatches.countMany', { count: n });
+  }
+  return t(n === 1 ? 'requestMatches.countOne' : 'requestMatches.countMany', { count: n });
+}

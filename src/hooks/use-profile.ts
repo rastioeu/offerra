@@ -56,6 +56,14 @@ export type MyProfile = {
    * upozornenia — a to nikoho iného nezaujíma.
    */
   notif_onboarded_at: string | null;
+  /**
+   * Kedy človek výslovne odsúhlasil Podmienky používania (App Store
+   * guideline 1.2 — EULA s nulovou toleranciou nevhodného obsahu,
+   * 9.12.2026). `null` = neodsúhlasil → brána ho pošle na `/podmienky`.
+   * Rovnako ako `notif_onboarded_at`: zapísať áno, čítať len cez
+   * `my_profile()`.
+   */
+  terms_accepted_at: string | null;
 };
 
 type ProfileState = {
